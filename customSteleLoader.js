@@ -44,7 +44,9 @@ export async function loadModelList() {
                     machine_hours:Number(item.machine_hours)||0,machine_rate:item.machine_rate==null?null:Number(item.machine_rate),
                     master_hours:Number(item.master_hours)||0,master_rate:item.master_rate==null?null:Number(item.master_rate),
                     other_cost:Number(item.other_cost)||0,polish_mode:item.polish_mode||'none',
-                    polish_hours:Number(item.polish_hours)||0,polish_cost:Number(item.polish_cost)||0
+                    polish_hours:Number(item.polish_hours)||0,polish_cost:Number(item.polish_cost)||0,
+                    base_material:item.base_material||null,
+                    base_material_price_row_id:item.base_material_price_row_id==null?null:Number(item.base_material_price_row_id)
                 };
                 customModels[model.id]={...model,path:`/models/${model.file}`};
                 merged.push(model);
