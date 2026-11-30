@@ -4499,6 +4499,16 @@ document.addEventListener('steleModelSelected', (e) => {
     const modelId = e.detail?.modelId;
     if (!modelId) return;
 
+    const materialSelect = document.getElementById('materialSelect');
+    const isCarvedModel = String(customModels[modelId]?.category || '').toLowerCase() === 'carved';
+    if (materialSelect) {
+        materialSelect.disabled = isCarvedModel;
+        materialSelect.title = isCarvedModel
+            ? 'Для резной стелы сохраняются оригинальные материалы модели'
+            : '';
+        materialSelect.setAttribute('aria-disabled', String(isCarvedModel));
+    }
+
     console.log('📐 Получено событие выбора модели:', modelId);
 
     if (
@@ -6892,6 +6902,12 @@ window.monumentGroup = monumentGroup;
 const materialSelect = document.getElementById('materialSelect');
 if (materialSelect) {
     materialSelect.addEventListener('change', (e) => {
+        const selectedModelId = state.steleModel || state.steleType;
+        if (String(customModels[selectedModelId]?.category || '').toLowerCase() === 'carved') {
+            // Защита на случай программного изменения disabled-поля.
+            e.target.value = state.material || 'granite';
+            return;
+        }
         state.material = e.target.value;
         textureCache.invalidateFront();
         textureCache.invalidateBack();
