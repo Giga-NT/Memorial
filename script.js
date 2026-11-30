@@ -342,8 +342,7 @@ if (isMobile) {
 
 container.appendChild(renderer.domElement);
 
-// Кинематографичная передача света: мягкое сжатие пересветов
-// сохраняет детали в бликах полированного камня.
+// Контролируемая передача света и бликов для двух визуальных режимов.
 if (THREE.ACESFilmicToneMapping !== undefined) {
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.0;
@@ -352,62 +351,61 @@ if (THREE.SRGBColorSpace !== undefined && renderer.outputColorSpace !== undefine
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 }
 
-// Процедурная студийная карта окружения.
-// Большие световые панели дают материалам GLB реальные отражённые блики,
-// в отличие от одного DirectionalLight, который освещает, но не создаёт
-// характерных студийных отражений на полированном граните.
-function createStudioEnvironment(isCloudy) {
+// Процедурные карты окружения: яркое дневное небо и тёмная студия
+// с крупными мягкими отражающими панелями для полированного гранита.
+function createStudioEnvironment(mode) {
+    const isBlender = mode === 'blender';
     const canvas = document.createElement('canvas');
     canvas.width = 1024;
     canvas.height = 512;
     const ctx = canvas.getContext('2d');
 
     const base = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    if (isCloudy) {
-        base.addColorStop(0, '#9daab8');
-        base.addColorStop(0.35, '#737f8c');
-        base.addColorStop(0.62, '#555e68');
-        base.addColorStop(1, '#89939e');
+    if (isBlender) {
+        base.addColorStop(0, '#555b64');
+        base.addColorStop(0.28, '#292e35');
+        base.addColorStop(0.62, '#111419');
+        base.addColorStop(1, '#343941');
     } else {
-        base.addColorStop(0, '#788493');
-        base.addColorStop(0.32, '#3c4652');
-        base.addColorStop(0.62, '#202832');
-        base.addColorStop(1, '#626d79');
+        base.addColorStop(0, '#d8e6f4');
+        base.addColorStop(0.32, '#9fb6cf');
+        base.addColorStop(0.68, '#66798e');
+        base.addColorStop(1, '#c2ceda');
     }
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     function softbox(x, y, w, h, strength, warmth = 0) {
         ctx.save();
-        ctx.shadowColor = isCloudy ? 'rgba(230,240,250,0.28)' : 'rgba(255,244,220,0.72)';
-        ctx.shadowBlur = isCloudy ? 34 : 24;
+        ctx.globalAlpha = strength;
+        ctx.shadowColor = isBlender
+            ? 'rgba(235,240,248,0.42)'
+            : 'rgba(255,250,238,0.7)';
+        ctx.shadowBlur = isBlender ? 30 : 38;
         const tint = warmth
             ? `rgb(255,${Math.round(244 - warmth)},${Math.round(226 - warmth * 1.4)})`
-            : (isCloudy ? '#e5edf5' : '#fffaf0');
+            : (isBlender ? '#e5e9ef' : '#fffaf0');
         const panel = ctx.createLinearGradient(x, y, x + w, y + h);
-        panel.addColorStop(0, isCloudy ? 'rgba(220,232,244,0.58)' : 'rgba(255,247,226,0.78)');
+        panel.addColorStop(0, isBlender ? 'rgba(205,214,226,0.55)' : 'rgba(255,249,235,0.78)');
         panel.addColorStop(0.5, tint);
-        panel.addColorStop(1, isCloudy ? 'rgba(210,224,238,0.58)' : 'rgba(255,250,238,0.88)');
+        panel.addColorStop(1, isBlender ? 'rgba(220,228,238,0.68)' : 'rgba(255,255,250,0.92)');
         ctx.fillStyle = panel;
         ctx.fillRect(x, y, w, h);
         ctx.restore();
-        ctx.strokeStyle = isCloudy ? 'rgba(245,249,255,0.32)' : 'rgba(255,255,245,0.72)';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(x, y, w, h);
     }
 
-    if (isCloudy) {
-        // Пасмурное небо: большие мягкие источники без резких ярких полос.
-        softbox(105, 78, 250, 76, 0.55);
-        softbox(590, 92, 260, 82, 0.55);
-        softbox(380, 250, 210, 48, 0.42);
+    if (isBlender) {
+        // Тёмная студия: большие, но не чрезмерно яркие источники бликов.
+        softbox(115, 82, 250, 72, 0.78);
+        softbox(660, 95, 220, 82, 0.72);
+        softbox(35, 205, 48, 190, 0.62);
+        softbox(930, 210, 48, 185, 0.62);
     } else {
-        // Студийная схема: верхние софтбоксы и вертикальные контровые панели.
-        softbox(75, 58, 310, 92, 1.0, 0);
-        softbox(590, 68, 330, 86, 1.0, 0);
-        softbox(28, 205, 72, 205, 0.92, 5);
-        softbox(924, 190, 72, 220, 0.92, 5);
-        softbox(405, 28, 210, 54, 0.85, 2);
+        // Дневной режим: открытое небо и широкие мягкие световые зоны.
+        softbox(95, 42, 340, 125, 0.9);
+        softbox(610, 55, 315, 118, 0.86);
+        softbox(20, 220, 65, 170, 0.55);
+        softbox(940, 215, 65, 175, 0.55);
     }
 
     const environment = new THREE.CanvasTexture(canvas);
@@ -417,14 +415,13 @@ function createStudioEnvironment(isCloudy) {
     return environment;
 }
 
-const brightStudioEnvironment = createStudioEnvironment(false);
-const cloudyStudioEnvironment = createStudioEnvironment(true);
+const brightStudioEnvironment = createStudioEnvironment('bright');
+const blenderStudioEnvironment = createStudioEnvironment('blender');
 scene.environment = brightStudioEnvironment;
 
 // ============================================================
 // ⭐ СВЕТ
 // ============================================================
-// Основной солнечный источник дополняет отражения от студийной карты.
 const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 0.38 : 0.28);
 scene.add(ambientLight);
 
@@ -450,50 +447,48 @@ if (!isMobile) {
 }
 
 // ============================================================
-// РЕЖИМЫ ОСВЕЩЕНИЯ: ЯРКО / ПАСМУРНО
-// Меняются только параметры света и фон сцены.
-// Материалы, текстуры и геометрия не затрагиваются.
+// РЕЖИМЫ ОСВЕЩЕНИЯ: ЯРКО / BLENDER
+// Меняется только окружение и свет; GLB-материалы и текстуры не переписываются.
 // ============================================================
 const lightingModeButton = document.getElementById('lightingModeBtn');
 const lightingModeStorageKey = 'memorialLightingMode';
 
 function applyLightingMode(mode, persist = false) {
-    const isCloudy = mode === 'cloudy';
-    // В ярком режиме включаем контрастные студийные отражения,
-    // в пасмурном — широкое мягкое окружение без резких бликов.
-    scene.environment = isCloudy ? cloudyStudioEnvironment : brightStudioEnvironment;
-    ambientLight.intensity = isMobile
-        ? (isCloudy ? 0.5 : 0.38)
-        : (isCloudy ? 0.38 : 0.28);
-    skyLight.intensity = isMobile
-        ? (isCloudy ? 0.78 : 0.62)
-        : (isCloudy ? 0.62 : 0.48);
-    skyLight.color.setHex(isCloudy ? 0xd7e0e9 : 0xdcecff);
-    skyLight.groundColor.setHex(isCloudy ? 0x929292 : 0x756b5b);
-    dirLight.intensity = isMobile
-        ? (isCloudy ? 0.3 : 1.35)
-        : (isCloudy ? 0.4 : 1.65);
-    dirLight.color.setHex(isCloudy ? 0xe2e8ef : 0xfff1d6);
+    const isBlender = mode === 'blender';
+    scene.environment = isBlender ? blenderStudioEnvironment : brightStudioEnvironment;
 
-    const backgroundColor = isCloudy ? 0xcbd4dd : 0xeaf3ff;
+    ambientLight.intensity = isMobile
+        ? (isBlender ? 0.18 : 0.38)
+        : (isBlender ? 0.12 : 0.28);
+    skyLight.intensity = isMobile
+        ? (isBlender ? 0.28 : 0.62)
+        : (isBlender ? 0.2 : 0.48);
+    skyLight.color.setHex(isBlender ? 0xc3cbd6 : 0xdcecff);
+    skyLight.groundColor.setHex(isBlender ? 0x292b30 : 0x756b5b);
+    dirLight.intensity = isMobile
+        ? (isBlender ? 0.65 : 1.35)
+        : (isBlender ? 0.75 : 1.65);
+    dirLight.color.setHex(isBlender ? 0xe2e6ed : 0xfff1d6);
+
+    const backgroundColor = isBlender ? 0x34383f : 0xeaf3ff;
     scene.background = new THREE.Color(backgroundColor);
     if (scene.fog) {
         scene.fog.color.setHex(backgroundColor);
-        scene.fog.near = isCloudy ? 4 : 5;
-        scene.fog.far = isCloudy ? 18 : 20;
+        scene.fog.near = isBlender ? 5 : 5;
+        scene.fog.far = isBlender ? 20 : 20;
     }
 
     if (lightingModeButton) {
-        lightingModeButton.textContent = isCloudy ? '☁ Пасмурно' : '☀ Ярко';
-        lightingModeButton.setAttribute('aria-pressed', String(isCloudy));
-        lightingModeButton.title = isCloudy
-            ? 'Переключить на яркое освещение'
-            : 'Переключить на пасмурное освещение';
+        lightingModeButton.textContent = isBlender ? '◐ Blender' : '☀ Ярко';
+        lightingModeButton.setAttribute('aria-pressed', String(isBlender));
+        lightingModeButton.title = isBlender
+            ? 'Переключить на яркое дневное освещение'
+            : 'Переключить на тёмное студийное освещение как в Blender';
     }
 
     if (persist) {
         try {
-            localStorage.setItem(lightingModeStorageKey, isCloudy ? 'cloudy' : 'bright');
+            localStorage.setItem(lightingModeStorageKey, isBlender ? 'blender' : 'bright');
         } catch (error) {
             console.warn('Не удалось сохранить режим освещения:', error);
         }
@@ -503,8 +498,10 @@ function applyLightingMode(mode, persist = false) {
 let initialLightingMode = 'bright';
 try {
     const savedLightingMode = localStorage.getItem(lightingModeStorageKey);
-    if (savedLightingMode === 'cloudy' || savedLightingMode === 'bright') {
-        initialLightingMode = savedLightingMode;
+    if (savedLightingMode === 'blender' || savedLightingMode === 'cloudy') {
+        initialLightingMode = 'blender';
+    } else if (savedLightingMode === 'bright') {
+        initialLightingMode = 'bright';
     }
 } catch (error) {
     // Если localStorage недоступен, используем яркий режим.
@@ -514,7 +511,7 @@ applyLightingMode(initialLightingMode);
 lightingModeButton?.addEventListener('click', () => {
     const nextMode = lightingModeButton.getAttribute('aria-pressed') === 'true'
         ? 'bright'
-        : 'cloudy';
+        : 'blender';
     applyLightingMode(nextMode, true);
 });
 
