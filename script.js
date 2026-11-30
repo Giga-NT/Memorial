@@ -345,18 +345,31 @@ container.appendChild(renderer.domElement);
 // ============================================================
 // ⭐ СВЕТ
 // ============================================================
-const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 0.8 : 0.6);
+// Мягкий заполняющий свет неба и земли.
+const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 0.55 : 0.38);
 scene.add(ambientLight);
 
-const dirLight = new THREE.DirectionalLight(0xffffff, isMobile ? 1.0 : 1.2);
-dirLight.position.set(5, 10, 7);
+const skyLight = new THREE.HemisphereLight(0xdcecff, 0x756b5b, isMobile ? 0.95 : 0.85);
+scene.add(skyLight);
+
+// Направленный солнечный свет с достаточно широким охватом теней.
+const dirLight = new THREE.DirectionalLight(0xfff1d6, isMobile ? 1.55 : 2.0);
+dirLight.position.set(-6, 12, 8);
+dirLight.target.position.set(0, 0, 0);
+scene.add(dirLight.target);
 if (!isMobile) {
     dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(QUALITY.shadowMapSize, QUALITY.shadowMapSize);
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.left = -12;
+    dirLight.shadow.camera.right = 12;
+    dirLight.shadow.camera.top = 12;
+    dirLight.shadow.camera.bottom = -12;
+    dirLight.shadow.camera.near = 0.5;
+    dirLight.shadow.camera.far = 35;
+    dirLight.shadow.camera.updateProjectionMatrix();
     dirLight.shadow.radius = 2;
-    dirLight.shadow.bias = -0.001;
+    dirLight.shadow.bias = -0.00015;
 }
-scene.add(dirLight);
 
 // ============================================================
 // РЕЖИМЫ ОСВЕЩЕНИЯ: ЯРКО / ПАСМУРНО
@@ -368,14 +381,22 @@ const lightingModeStorageKey = 'memorialLightingMode';
 
 function applyLightingMode(mode, persist = false) {
     const isCloudy = mode === 'cloudy';
+    // В ярком режиме преобладает направленное тёплое солнце,
+    // в пасмурном — холодный рассеянный свет неба.
     ambientLight.intensity = isMobile
-        ? (isCloudy ? 1.05 : 0.95)
-        : (isCloudy ? 0.95 : 0.75);
+        ? (isCloudy ? 0.65 : 0.55)
+        : (isCloudy ? 0.5 : 0.38);
+    skyLight.intensity = isMobile
+        ? (isCloudy ? 1.1 : 0.95)
+        : (isCloudy ? 1.0 : 0.85);
+    skyLight.color.setHex(isCloudy ? 0xd7e0e9 : 0xdcecff);
+    skyLight.groundColor.setHex(isCloudy ? 0x929292 : 0x756b5b);
     dirLight.intensity = isMobile
-        ? (isCloudy ? 0.55 : 1.15)
-        : (isCloudy ? 0.65 : 1.35);
+        ? (isCloudy ? 0.25 : 1.55)
+        : (isCloudy ? 0.35 : 2.0);
+    dirLight.color.setHex(isCloudy ? 0xe2e8ef : 0xfff1d6);
 
-    const backgroundColor = isCloudy ? 0xd7dde3 : 0xf0f2f5;
+    const backgroundColor = isCloudy ? 0xcbd4dd : 0xeaf3ff;
     scene.background = new THREE.Color(backgroundColor);
     if (scene.fog) {
         scene.fog.color.setHex(backgroundColor);
