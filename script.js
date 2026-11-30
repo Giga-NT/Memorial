@@ -342,18 +342,96 @@ if (isMobile) {
 
 container.appendChild(renderer.domElement);
 
+// Кинематографичная передача света: мягкое сжатие пересветов
+// сохраняет детали в бликах полированного камня.
+if (THREE.ACESFilmicToneMapping !== undefined) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+}
+if (THREE.SRGBColorSpace !== undefined && renderer.outputColorSpace !== undefined) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+}
+
+// Процедурная студийная карта окружения.
+// Большие световые панели дают материалам GLB реальные отражённые блики,
+// в отличие от одного DirectionalLight, который освещает, но не создаёт
+// характерных студийных отражений на полированном граните.
+function createStudioEnvironment(isCloudy) {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+
+    const base = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    if (isCloudy) {
+        base.addColorStop(0, '#9daab8');
+        base.addColorStop(0.35, '#737f8c');
+        base.addColorStop(0.62, '#555e68');
+        base.addColorStop(1, '#89939e');
+    } else {
+        base.addColorStop(0, '#788493');
+        base.addColorStop(0.32, '#3c4652');
+        base.addColorStop(0.62, '#202832');
+        base.addColorStop(1, '#626d79');
+    }
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    function softbox(x, y, w, h, strength, warmth = 0) {
+        ctx.save();
+        ctx.shadowColor = isCloudy ? 'rgba(230,240,250,0.28)' : 'rgba(255,244,220,0.72)';
+        ctx.shadowBlur = isCloudy ? 34 : 24;
+        const tint = warmth
+            ? `rgb(255,${Math.round(244 - warmth)},${Math.round(226 - warmth * 1.4)})`
+            : (isCloudy ? '#e5edf5' : '#fffaf0');
+        const panel = ctx.createLinearGradient(x, y, x + w, y + h);
+        panel.addColorStop(0, isCloudy ? 'rgba(220,232,244,0.58)' : 'rgba(255,247,226,0.78)');
+        panel.addColorStop(0.5, tint);
+        panel.addColorStop(1, isCloudy ? 'rgba(210,224,238,0.58)' : 'rgba(255,250,238,0.88)');
+        ctx.fillStyle = panel;
+        ctx.fillRect(x, y, w, h);
+        ctx.restore();
+        ctx.strokeStyle = isCloudy ? 'rgba(245,249,255,0.32)' : 'rgba(255,255,245,0.72)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x, y, w, h);
+    }
+
+    if (isCloudy) {
+        // Пасмурное небо: большие мягкие источники без резких ярких полос.
+        softbox(105, 78, 250, 76, 0.55);
+        softbox(590, 92, 260, 82, 0.55);
+        softbox(380, 250, 210, 48, 0.42);
+    } else {
+        // Студийная схема: верхние софтбоксы и вертикальные контровые панели.
+        softbox(75, 58, 310, 92, 1.0, 0);
+        softbox(590, 68, 330, 86, 1.0, 0);
+        softbox(28, 205, 72, 205, 0.92, 5);
+        softbox(924, 190, 72, 220, 0.92, 5);
+        softbox(405, 28, 210, 54, 0.85, 2);
+    }
+
+    const environment = new THREE.CanvasTexture(canvas);
+    environment.mapping = THREE.EquirectangularReflectionMapping;
+    if (THREE.SRGBColorSpace !== undefined) environment.colorSpace = THREE.SRGBColorSpace;
+    environment.needsUpdate = true;
+    return environment;
+}
+
+const brightStudioEnvironment = createStudioEnvironment(false);
+const cloudyStudioEnvironment = createStudioEnvironment(true);
+scene.environment = brightStudioEnvironment;
+
 // ============================================================
 // ⭐ СВЕТ
 // ============================================================
-// Мягкий заполняющий свет неба и земли.
-const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 0.55 : 0.38);
+// Основной солнечный источник дополняет отражения от студийной карты.
+const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 0.38 : 0.28);
 scene.add(ambientLight);
 
-const skyLight = new THREE.HemisphereLight(0xdcecff, 0x756b5b, isMobile ? 0.95 : 0.85);
+const skyLight = new THREE.HemisphereLight(0xdcecff, 0x756b5b, isMobile ? 0.62 : 0.48);
 scene.add(skyLight);
 
-// Направленный солнечный свет с достаточно широким охватом теней.
-const dirLight = new THREE.DirectionalLight(0xfff1d6, isMobile ? 1.55 : 2.0);
+const dirLight = new THREE.DirectionalLight(0xfff1d6, isMobile ? 1.35 : 1.65);
 dirLight.position.set(-6, 12, 8);
 dirLight.target.position.set(0, 0, 0);
 scene.add(dirLight.target);
@@ -381,19 +459,20 @@ const lightingModeStorageKey = 'memorialLightingMode';
 
 function applyLightingMode(mode, persist = false) {
     const isCloudy = mode === 'cloudy';
-    // В ярком режиме преобладает направленное тёплое солнце,
-    // в пасмурном — холодный рассеянный свет неба.
+    // В ярком режиме включаем контрастные студийные отражения,
+    // в пасмурном — широкое мягкое окружение без резких бликов.
+    scene.environment = isCloudy ? cloudyStudioEnvironment : brightStudioEnvironment;
     ambientLight.intensity = isMobile
-        ? (isCloudy ? 0.65 : 0.55)
-        : (isCloudy ? 0.5 : 0.38);
+        ? (isCloudy ? 0.5 : 0.38)
+        : (isCloudy ? 0.38 : 0.28);
     skyLight.intensity = isMobile
-        ? (isCloudy ? 1.1 : 0.95)
-        : (isCloudy ? 1.0 : 0.85);
+        ? (isCloudy ? 0.78 : 0.62)
+        : (isCloudy ? 0.62 : 0.48);
     skyLight.color.setHex(isCloudy ? 0xd7e0e9 : 0xdcecff);
     skyLight.groundColor.setHex(isCloudy ? 0x929292 : 0x756b5b);
     dirLight.intensity = isMobile
-        ? (isCloudy ? 0.25 : 1.55)
-        : (isCloudy ? 0.35 : 2.0);
+        ? (isCloudy ? 0.3 : 1.35)
+        : (isCloudy ? 0.4 : 1.65);
     dirLight.color.setHex(isCloudy ? 0xe2e8ef : 0xfff1d6);
 
     const backgroundColor = isCloudy ? 0xcbd4dd : 0xeaf3ff;
