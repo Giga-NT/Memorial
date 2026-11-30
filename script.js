@@ -342,71 +342,31 @@ if (isMobile) {
 
 container.appendChild(renderer.domElement);
 
-// Контролируемая передача света и бликов для двух визуальных режимов.
-if (THREE.ACESFilmicToneMapping !== undefined) {
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
-}
-if (THREE.SRGBColorSpace !== undefined && renderer.outputColorSpace !== undefined) {
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-}
-
-// Процедурные карты окружения: яркое дневное небо и тёмная студия
-// с крупными мягкими отражающими панелями для полированного гранита.
-function createStudioEnvironment(mode) {
-    const isBlender = mode === 'blender';
+// Нейтральная карта окружения добавляет только отражённые блики.
+// Цветовая температура окружения нейтральная, чтобы нержавейка
+// и другие металлические детали не приобретали синий оттенок.
+function createNeutralHighlightEnvironment() {
     const canvas = document.createElement('canvas');
     canvas.width = 1024;
     canvas.height = 512;
     const ctx = canvas.getContext('2d');
 
     const base = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    if (isBlender) {
-        base.addColorStop(0, '#555b64');
-        base.addColorStop(0.28, '#292e35');
-        base.addColorStop(0.62, '#111419');
-        base.addColorStop(1, '#343941');
-    } else {
-        base.addColorStop(0, '#d8e6f4');
-        base.addColorStop(0.32, '#9fb6cf');
-        base.addColorStop(0.68, '#66798e');
-        base.addColorStop(1, '#c2ceda');
-    }
+    base.addColorStop(0, '#555555');
+    base.addColorStop(0.35, '#303030');
+    base.addColorStop(0.68, '#181818');
+    base.addColorStop(1, '#454545');
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    function softbox(x, y, w, h, strength, warmth = 0) {
-        ctx.save();
-        ctx.globalAlpha = strength;
-        ctx.shadowColor = isBlender
-            ? 'rgba(235,240,248,0.42)'
-            : 'rgba(255,250,238,0.7)';
-        ctx.shadowBlur = isBlender ? 30 : 38;
-        const tint = warmth
-            ? `rgb(255,${Math.round(244 - warmth)},${Math.round(226 - warmth * 1.4)})`
-            : (isBlender ? '#e5e9ef' : '#fffaf0');
-        const panel = ctx.createLinearGradient(x, y, x + w, y + h);
-        panel.addColorStop(0, isBlender ? 'rgba(205,214,226,0.55)' : 'rgba(255,249,235,0.78)');
-        panel.addColorStop(0.5, tint);
-        panel.addColorStop(1, isBlender ? 'rgba(220,228,238,0.68)' : 'rgba(255,255,250,0.92)');
-        ctx.fillStyle = panel;
-        ctx.fillRect(x, y, w, h);
-        ctx.restore();
-    }
-
-    if (isBlender) {
-        // Тёмная студия: большие, но не чрезмерно яркие источники бликов.
-        softbox(115, 82, 250, 72, 0.78);
-        softbox(660, 95, 220, 82, 0.72);
-        softbox(35, 205, 48, 190, 0.62);
-        softbox(930, 210, 48, 185, 0.62);
-    } else {
-        // Дневной режим: открытое небо и широкие мягкие световые зоны.
-        softbox(95, 42, 340, 125, 0.9);
-        softbox(610, 55, 315, 118, 0.86);
-        softbox(20, 220, 65, 170, 0.55);
-        softbox(940, 215, 65, 175, 0.55);
-    }
+    // Два широких нейтрально-белых источника для мягких бликов.
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,255,255,0.28)';
+    ctx.shadowBlur = 28;
+    ctx.fillStyle = '#d8d8d8';
+    ctx.fillRect(145, 76, 230, 58);
+    ctx.fillRect(650, 88, 220, 62);
+    ctx.restore();
 
     const environment = new THREE.CanvasTexture(canvas);
     environment.mapping = THREE.EquirectangularReflectionMapping;
@@ -415,80 +375,63 @@ function createStudioEnvironment(mode) {
     return environment;
 }
 
-const brightStudioEnvironment = createStudioEnvironment('bright');
-const blenderStudioEnvironment = createStudioEnvironment('blender');
-scene.environment = brightStudioEnvironment;
-
-// ============================================================
-// ⭐ СВЕТ
-// ============================================================
-const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 0.38 : 0.28);
-scene.add(ambientLight);
-
-const skyLight = new THREE.HemisphereLight(0xdcecff, 0x756b5b, isMobile ? 0.62 : 0.48);
-scene.add(skyLight);
-
-const dirLight = new THREE.DirectionalLight(0xfff1d6, isMobile ? 1.35 : 1.65);
-dirLight.position.set(-6, 12, 8);
-dirLight.target.position.set(0, 0, 0);
-scene.add(dirLight.target);
-if (!isMobile) {
-    dirLight.castShadow = true;
-    dirLight.shadow.mapSize.set(2048, 2048);
-    dirLight.shadow.camera.left = -12;
-    dirLight.shadow.camera.right = 12;
-    dirLight.shadow.camera.top = 12;
-    dirLight.shadow.camera.bottom = -12;
-    dirLight.shadow.camera.near = 0.5;
-    dirLight.shadow.camera.far = 35;
-    dirLight.shadow.camera.updateProjectionMatrix();
-    dirLight.shadow.radius = 2;
-    dirLight.shadow.bias = -0.00015;
+scene.environment = createNeutralHighlightEnvironment();
+// Сдерживаем влияние окружения на цвет металла; поддерживается актуальными версиями Three.js.
+if ('environmentIntensity' in scene) {
+    scene.environmentIntensity = 0.28;
 }
 
 // ============================================================
-// РЕЖИМЫ ОСВЕЩЕНИЯ: ЯРКО / BLENDER
-// Меняется только окружение и свет; GLB-материалы и текстуры не переписываются.
+// ⭐ СВЕТ — исходные параметры сцены восстановлены
+// ============================================================
+const ambientLight = new THREE.AmbientLight(0xffffff, isMobile ? 0.8 : 0.6);
+scene.add(ambientLight);
+
+const dirLight = new THREE.DirectionalLight(0xffffff, isMobile ? 1.0 : 1.2);
+dirLight.position.set(5, 10, 7);
+if (!isMobile) {
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(QUALITY.shadowMapSize, QUALITY.shadowMapSize);
+    dirLight.shadow.radius = 2;
+    dirLight.shadow.bias = -0.001;
+}
+scene.add(dirLight);
+
+// ============================================================
+// РЕЖИМЫ ОСВЕЩЕНИЯ: ЯРКО / ПАСМУРНО
+// Сохраняем исходную схему света; окружение отвечает только за блики.
 // ============================================================
 const lightingModeButton = document.getElementById('lightingModeBtn');
 const lightingModeStorageKey = 'memorialLightingMode';
 
 function applyLightingMode(mode, persist = false) {
-    const isBlender = mode === 'blender';
-    scene.environment = isBlender ? blenderStudioEnvironment : brightStudioEnvironment;
-
+    const isCloudy = mode === 'cloudy';
     ambientLight.intensity = isMobile
-        ? (isBlender ? 0.18 : 0.38)
-        : (isBlender ? 0.12 : 0.28);
-    skyLight.intensity = isMobile
-        ? (isBlender ? 0.28 : 0.62)
-        : (isBlender ? 0.2 : 0.48);
-    skyLight.color.setHex(isBlender ? 0xc3cbd6 : 0xdcecff);
-    skyLight.groundColor.setHex(isBlender ? 0x292b30 : 0x756b5b);
+        ? (isCloudy ? 1.05 : 0.95)
+        : (isCloudy ? 0.95 : 0.75);
     dirLight.intensity = isMobile
-        ? (isBlender ? 0.65 : 1.35)
-        : (isBlender ? 0.75 : 1.65);
-    dirLight.color.setHex(isBlender ? 0xe2e6ed : 0xfff1d6);
+        ? (isCloudy ? 0.55 : 1.15)
+        : (isCloudy ? 0.65 : 1.35);
 
-    const backgroundColor = isBlender ? 0x34383f : 0xeaf3ff;
+    const backgroundColor = isCloudy ? 0xd7dde3 : 0xf0f2f5;
     scene.background = new THREE.Color(backgroundColor);
     if (scene.fog) {
         scene.fog.color.setHex(backgroundColor);
-        scene.fog.near = isBlender ? 5 : 5;
-        scene.fog.far = isBlender ? 20 : 20;
+        scene.fog.near = isCloudy ? 4 : 5;
+        scene.fog.far = isCloudy ? 18 : 20;
     }
 
     if (lightingModeButton) {
-        lightingModeButton.textContent = isBlender ? '◐ Blender' : '☀ Ярко';
-        lightingModeButton.setAttribute('aria-pressed', String(isBlender));
-        lightingModeButton.title = isBlender
-            ? 'Переключить на яркое дневное освещение'
-            : 'Переключить на тёмное студийное освещение как в Blender';
+        lightingModeButton.textContent = isCloudy ? '☁ Пасмурно' : '☀ Ярко';
+        lightingModeButton.setAttribute('aria-pressed', String(isCloudy));
+        lightingModeButton.title = isCloudy
+            ? 'Переключить на яркое освещение'
+            : 'Переключить на пасмурное освещение';
     }
 
     if (persist) {
         try {
-            localStorage.setItem(lightingModeStorageKey, isBlender ? 'blender' : 'bright');
+            localStorage.setItem(lightingModeStorageKey, isCloudy ? 'cloudy' : 'bright');
         } catch (error) {
             console.warn('Не удалось сохранить режим освещения:', error);
         }
@@ -498,10 +441,8 @@ function applyLightingMode(mode, persist = false) {
 let initialLightingMode = 'bright';
 try {
     const savedLightingMode = localStorage.getItem(lightingModeStorageKey);
-    if (savedLightingMode === 'blender' || savedLightingMode === 'cloudy') {
-        initialLightingMode = 'blender';
-    } else if (savedLightingMode === 'bright') {
-        initialLightingMode = 'bright';
+    if (savedLightingMode === 'cloudy' || savedLightingMode === 'bright') {
+        initialLightingMode = savedLightingMode;
     }
 } catch (error) {
     // Если localStorage недоступен, используем яркий режим.
@@ -511,7 +452,7 @@ applyLightingMode(initialLightingMode);
 lightingModeButton?.addEventListener('click', () => {
     const nextMode = lightingModeButton.getAttribute('aria-pressed') === 'true'
         ? 'bright'
-        : 'blender';
+        : 'cloudy';
     applyLightingMode(nextMode, true);
 });
 
