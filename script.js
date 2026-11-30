@@ -5407,29 +5407,42 @@ function buildPriceBreakdown() {
         const requestedWidthMm = Math.round(dimensions.width_mm);
         const requestedHeightMm = Math.round(dimensions.height_mm);
         const requestedThicknessMm = Math.round(dimensions.thickness_mm);
-        const exactRows = baseRows.filter(row => {
-            const rowWidthMm = Number(row.width_mm);
-            const rowHeightMm = Number(row.height_mm);
-            const sameOrientation =
-                rowWidthMm === requestedWidthMm && rowHeightMm === requestedHeightMm;
-            const rotatedOrientation =
-                rowWidthMm === requestedHeightMm && rowHeightMm === requestedWidthMm;
-            return (sameOrientation || rotatedOrientation) &&
-                getSteleThicknessMm(row) === requestedThicknessMm &&
-                Number(row.depth_mm || 0) === 0;
-        });
+        const modelIdForPrice=monument.steleModel||monument.steleType;
+        const modelConfigForPrice=modelIdForPrice?customModels[modelIdForPrice]:null;
+        const isCarvedPrice=String(modelConfigForPrice?.category||'').toLowerCase()==='carved';
+        const selectedCarvedBase=isCarvedPrice
+            ? materialPriceRows.find(row=>Number(row.id)===Number(modelConfigForPrice.base_material_price_row_id))
+            : null;
+        const baseMaterial=isCarvedPrice?(selectedCarvedBase?.material||modelConfigForPrice?.base_material||material):material;
+        const exactRows = isCarvedPrice
+            ? (selectedCarvedBase&&selectedCarvedBase.product==='stele'&&
+                ((Number(selectedCarvedBase.width_mm)===requestedWidthMm&&Number(selectedCarvedBase.height_mm)===requestedHeightMm)||
+                 (Number(selectedCarvedBase.width_mm)===requestedHeightMm&&Number(selectedCarvedBase.height_mm)===requestedWidthMm))&&
+                getSteleThicknessMm(selectedCarvedBase)===requestedThicknessMm&&Number(selectedCarvedBase.depth_mm||0)===0
+                ? [selectedCarvedBase] : [])
+            : baseRows.filter(row => {
+                const rowWidthMm = Number(row.width_mm);
+                const rowHeightMm = Number(row.height_mm);
+                const sameOrientation =
+                    rowWidthMm === requestedWidthMm && rowHeightMm === requestedHeightMm;
+                const rotatedOrientation =
+                    rowWidthMm === requestedHeightMm && rowHeightMm === requestedWidthMm;
+                return (sameOrientation || rotatedOrientation) &&
+                    getSteleThicknessMm(row) === requestedThicknessMm &&
+                    Number(row.depth_mm || 0) === 0;
+            });
         const exactPrices = [...new Set(exactRows.map(row => Number(row.price)))];
         const exactPrice = exactPrices.length === 1 ? exactPrices[0] : null;
         if (exactPrice !== null) {
             steleTotal += exactPrice;
-            steleParts.push(`Основной памятник: ${requestedWidthMm}×${requestedHeightMm}×${requestedThicknessMm} мм (Ш×В×Т), ${materialPriceLabels[material] || material}; точная цена из клиентского прайса: ${exactPrice} ₽`);
+            steleParts.push(`Основной памятник: ${requestedWidthMm}×${requestedHeightMm}×${requestedThicknessMm} мм (Ш×В×Т), ${materialPriceLabels[baseMaterial] || baseMaterial}; точная цена из клиентского прайса: ${exactPrice} ₽`);
         } else if (exactPrices.length > 1) {
             missingCatalogPrices.push(
-                `Стела: для ${requestedWidthMm}×${requestedHeightMm}×${requestedThicknessMm} мм, ${materialPriceLabels[material] || material}, в клиентском прайсе указаны разные цены (${exactPrices.join(' ₽, ')} ₽). Требуется проверить прайс`
+                `Стела: для ${requestedWidthMm}×${requestedHeightMm}×${requestedThicknessMm} мм, ${materialPriceLabels[baseMaterial] || baseMaterial}, в клиентском прайсе указаны разные цены (${exactPrices.join(' ₽, ')} ₽). Требуется проверить прайс`
             );
         } else {
             missingCatalogPrices.push(
-                `Стела: в клиентском прайсе нет точной цены для ${requestedWidthMm}×${requestedHeightMm}×${requestedThicknessMm} мм, ${materialPriceLabels[material] || material}. Пропорциональный расчёт не применяется`
+                `Стела: в клиентском прайсе нет точной цены для ${requestedWidthMm}×${requestedHeightMm}×${requestedThicknessMm} мм, ${materialPriceLabels[baseMaterial] || baseMaterial}. Пропорциональный расчёт не применяется`
             );
         }
 
@@ -5509,8 +5522,9 @@ function buildPriceBreakdown() {
         const label=`Стела №${index+1} «${snap.modelName}»`;
         if(snap.machineCost>0){workTotals.machine+=snap.machineCost;workDetails.machine.push(`${label}: ${snap.machineHours} ч × ${snap.machineRate} ₽ = ${snap.machineCost.toFixed(0)} ₽`);}
         if(snap.masterCost>0){workTotals.master+=snap.masterCost;workDetails.master.push(`${label}: ${snap.masterHours} ч × ${snap.masterRate} ₽ = ${snap.masterCost.toFixed(0)} ₽`);}
-        if(snap.otherCost>0){workTotals.other+=snap.otherCost;workDetails.other.push(`${label}: фиксированно ${snap.otherCost.toFixed(0)} ₽`);}
-        if(snap.polishCost>0){workTotals.polish+=snap.polishCost;workDetails.polish.push(snap.polishMode==='hours'
+        const carvedModel=String(config.category||'').toLowerCase()==='carved';
+        if(!carvedModel&&snap.otherCost>0){workTotals.other+=snap.otherCost;workDetails.other.push(`${label}: фиксированно ${snap.otherCost.toFixed(0)} ₽`);}
+        if(!carvedModel&&snap.polishCost>0){workTotals.polish+=snap.polishCost;workDetails.polish.push(snap.polishMode==='hours'
             ? `${label}: полировка ${snap.polishHours} ч × ${snap.masterRate} ₽ = ${snap.polishCost.toFixed(0)} ₽`
             : `${label}: полировка фиксированно ${snap.polishCost.toFixed(0)} ₽`);}
     });
