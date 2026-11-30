@@ -146,6 +146,13 @@ function generateUVsForModel(geometry, modelType = 'vertical') {
 
 export async function applyMaterialToCustomModel(model, materialType, modelId = null, modelType = 'vertical') {
     if (!model) return;
+
+    // Резные стелы поставляются с готовыми материалами внутри GLB.
+    // Не заменяем их материалами/текстурами конструктора.
+    if (modelId && String(customModels[modelId]?.category || '').toLowerCase() === 'carved') {
+        console.log(`⏭️ Материал не меняем: модель ${modelId} относится к категории carved`);
+        return;
+    }
     
     // ⭐⭐⭐ ИСПРАВЛЕНО: если materialType пустой или невалидный, используем granite
     if (!materialType || materialType === '' || materialType === ' ' || materialType === 'undefined' || materialType === 'null') {
@@ -387,6 +394,10 @@ export async function updateCurrentCustomSteleMaterial(materialType) {
             
             if (modelRef) {
                 const config = customModels[modelId];
+                if (String(config?.category || '').toLowerCase() === 'carved') {
+                    console.log(`⏭️ Пропускаем смену материала для резной стелы ${modelId}`);
+                    continue;
+                }
                 const modelType = config?.modelType || 'vertical';
                 console.log(`🔄 Обновляем материал для модели ${modelId} на ${materialType}`);
                 await applyMaterialToCustomModel(modelRef, materialType, modelId, modelType);
