@@ -1,0 +1,51 @@
+{
+  "title": "Модель 02",
+  "description": "Вторая тестовая модель. Индивидуальные настройки задаются в этом файле.",
+  "model": "model.glb",
+  "controls": [
+    {
+      "type": "range",
+      "label": "Масштаб по ширине",
+      "target": "scaleX",
+      "min": 0.5,
+      "max": 1.8,
+      "step": 0.05,
+      "value": 1,
+      "unit": "×"
+    },
+    {
+      "type": "range",
+      "label": "Масштаб по высоте",
+      "target": "scaleY",
+      "min": 0.5,
+      "max": 1.8,
+      "step": 0.05,
+      "value": 1,
+      "unit": "×"
+    },
+    {
+      "type": "color",
+      "label": "Цвет материала",
+      "target": "materialColor",
+      "value": "#202326",
+      "options": [
+        {
+          "label": "Чёрный",
+          "value": "#202326"
+        },
+        {
+          "label": "Красный",
+          "value": "#512c29"
+        },
+        {
+          "label": "Серый",
+          "value": "#777b7b"
+        },
+        {
+          "label": "Зелёный",
+          "value": "#263b35"
+        }
+      ]
+    }
+  ]
+}
