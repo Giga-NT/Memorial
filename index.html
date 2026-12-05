@@ -28,6 +28,14 @@ footer{background:#101815;color:#fff;padding:30px 0}.footer-inner{display:flex;j
 @media(max-width:740px){.portfolio-grid{grid-template-columns:1fr;gap:15px}.portfolio-card>a{height:250px}.container{width:calc(100% - 34px)}.topbar .container{justify-content:center}.topbar span:last-child{display:none}.header{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 0}.logo-mark{width:40px;height:40px}.logo strong{font-size:15px}.header-contact{margin-left:auto}.phone{font-size:14px}.phone small{display:none}.nav{order:3;width:100%;overflow-x:auto;padding:7px 0 5px;gap:22px}.nav a{white-space:nowrap}.hero-grid{grid-template-columns:1fr;gap:0;min-height:0}.hero-copy{padding:54px 0 20px}.hero-copy>p{font-size:13px}.hero-art{height:320px;margin-top:-4px}.hero-art:before{width:290px;height:290px}.hero-art:after{width:230px;height:230px}.hero-art img{max-height:320px}.art-label{right:0;bottom:10px}.hero-points{margin-top:25px;gap:12px}.trust-grid{grid-template-columns:1fr;padding:9px 0}.trust-item{justify-content:flex-start;border-right:0;border-bottom:1px solid #d9d5ca;padding:12px 4px}.trust-item:last-child{border:0}.section{padding:58px 0}.section-title{display:block;margin-bottom:25px}.section-title>p{margin-top:13px}.catalog-grid{gap:12px}.catalog-visual{height:190px}.catalog-info{padding:15px}.catalog-info h3{font-size:19px}.catalog-info p{font-size:10px}.catalog-bottom{align-items:flex-start;flex-direction:column}.services-grid{grid-template-columns:1fr 1fr}.service{padding:20px 16px;min-height:190px}.service h3{font-size:18px}.materials{grid-template-columns:1fr;gap:28px}.material-photo{height:300px}.material-copy h2{font-size:35px}.steps{grid-template-columns:1fr;gap:10px}.step{padding:18px 5px}.builder-inner{align-items:flex-start;flex-direction:column}.builder-inner h2{font-size:26px}.contacts{grid-template-columns:1fr;gap:28px}.contact-copy h2{font-size:36px}.map-panel{min-height:290px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-right{text-align:left}}
 @media(max-width:420px){.catalog-grid{grid-template-columns:1fr}.catalog-visual{height:245px}.hero-actions .btn{width:100%}.services-grid{grid-template-columns:1fr 1fr}.service{min-height:205px}.service p{font-size:10px}.material-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Isolated 3D preview section */
+.preview-3d{background:#111;color:#f0eee8;padding:82px 0}
+.preview-3d .section-title h2{color:#f0eee8}
+.preview-3d .section-title>p{color:#b6b0a4}
+.preview-frame{display:block;width:100%;height:760px;border:1px solid #39342b;background:#101010;box-shadow:0 18px 55px #0002}
+.preview-note{margin:14px 0 0;color:#9a968c;font-size:10px;line-height:1.7}
+@media(max-width:740px){.preview-3d{padding:58px 0}.preview-frame{height:980px}}
 </style>
 </head>
 <body>
@@ -63,6 +71,18 @@ footer{background:#101815;color:#fff;padding:30px 0}.footer-inner{display:flex;j
 </div>
 <div class="catalog-bottom"><p><b>Не знаете, с чего начать?</b><br>Позвоните — поможем разобраться с вариантами и подскажем, какие детали нужно учесть.</p><a class="btn btn-dark" href="tel:+79827467272">ПОЛУЧИТЬ КОНСУЛЬТАЦИЮ</a></div>
 </div></section>
+
+<section class="preview-3d" id="preview-3d">
+  <div class="container">
+    <div class="section-title">
+      <div><div class="eyebrow">ИНТЕРАКТИВНЫЙ ВЫБОР</div><h2>Посмотрите памятник в 3D</h2></div>
+      <p>Выберите модель, рассмотрите её со всех сторон и попробуйте варианты оформления. Полная настройка доступна в 3D-конструкторе.</p>
+    </div>
+    <iframe class="preview-frame" id="giga-3d-preview" title="Интерактивное 3D-превью памятников GIGA-NT" loading="lazy" src="about:blank" data-src="/test-configurators/embed.html" allow="fullscreen"></iframe>
+    <p class="preview-note">3D-превью открывается при прокрутке к этому разделу. Загрузка самой модели начинается после нажатия кнопки внутри блока.</p>
+  </div>
+</section>
+<script src="/test-configurators/assets/js/homepage-preview.js" defer></script>
 
 <section class="section section-soft" id="portfolio"><div class="container">
 <div class="section-title"><div><div class="eyebrow">Примеры оформления</div><h2>Наши работы</h2></div><p>Посмотрите, как могут выглядеть памятники и мемориальные композиции в готовом исполнении. Эти изображения — концептуальные визуализации для демонстрации вариантов дизайна.</p></div>
