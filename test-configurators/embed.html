@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>GIGA-NT — 3D-превью</title>
+<link rel="stylesheet" href="/test-configurators/assets/css/styles.css">
+<style>
+html,body{margin:0;min-height:100%;overflow-x:hidden}
+main{width:100%;margin:0}
+.embed-shell{padding:22px;background:#101010;border:1px solid #38342c}
+.embed-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 18px}
+.embed-heading .eyebrow{margin-bottom:8px}
+.embed-heading h1{font:400 clamp(25px,3vw,38px)/1.15 Georgia,serif;letter-spacing:-.5px;margin:0;color:#f0eee8}
+.embed-heading p{font:11px/1.6 Arial,sans-serif;color:#99958c;max-width:330px;margin:0}
+.model-tabs{margin-bottom:14px}
+.model-tab{padding:13px 16px}
+.configurator{margin-top:0;grid-template-columns:minmax(0,1.65fr) minmax(260px,.75fr);gap:12px}
+.viewer{height:520px}
+.settings-panel{min-height:520px;padding:24px 22px 18px}
+.embed-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:15px}
+.embed-actions a{font:9px Arial,sans-serif;letter-spacing:1px;color:#d6bd8d;text-decoration:none}
+.start-preview{background:#b99a65;border:1px solid #b99a65;color:#111;padding:13px 20px;font:700 10px Arial,sans-serif;letter-spacing:1.2px;cursor:pointer}
+.start-preview:hover{background:#d6bd8d}
+#stage .model-placeholder{z-index:2}
+@media(max-width:900px){.configurator{grid-template-columns:1fr}.viewer{height:450px}.settings-panel{min-height:340px}}
+@media(max-width:560px){.embed-shell{padding:14px}.embed-heading{align-items:flex-start;flex-direction:column}.embed-heading p{max-width:none}.viewer{height:360px}.model-tab{padding:12px 9px}.tab-name{font-size:12px}.settings-panel{padding:20px 16px}.embed-actions{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body data-autoload="false">
+<main class="embed-shell">
+  <div class="embed-heading">
+    <div><div class="eyebrow"><span></span> ИНТЕРАКТИВНЫЙ КАТАЛОГ</div><h1>Выберите модель и рассмотрите её в 3D</h1></div>
+    <p>Вращайте модель, приближайте детали и попробуйте варианты оформления. Загрузка начинается только по вашему нажатию.</p>
+  </div>
+  <nav class="model-tabs" id="model-tabs" aria-label="Выбор модели">
+    <button class="model-tab active" data-model="Тестовая1"><span class="tab-number">01</span><span class="tab-name">Модель 01</span><span class="tab-type">КЛАССИКА</span></button>
+    <button class="model-tab" data-model="Тестовая2"><span class="tab-number">02</span><span class="tab-name">Модель 02</span><span class="tab-type">ДВОЙНАЯ</span></button>
+    <button class="model-tab" data-model="Тестовая3"><span class="tab-number">03</span><span class="tab-name">Модель 03</span><span class="tab-type">АВТОРСКАЯ</span></button>
+    <button class="model-tab" data-model="Тестовая4"><span class="tab-number">04</span><span class="tab-name">Модель 04</span><span class="tab-type">КОМПЛЕКС</span></button>
+  </nav>
+  <section class="configurator" aria-label="Интерактивное 3D-превью">
+    <div class="viewer">
+      <div class="viewer-top"><div><span class="live-dot"></span><span id="viewer-kicker">MODEL 01 / PREVIEW</span></div><span>3D INTERACTIVE VIEW</span></div>
+      <div id="stage"><div class="model-placeholder"><div class="placeholder-symbol">G</div><strong>3D-модель готова к просмотру</strong><p>Нажмите «Загрузить 3D-превью», чтобы открыть выбранную модель.</p></div></div>
+      <div class="viewer-bottom"><span>DRAG — ВРАЩЕНИЕ <b>·</b> SCROLL — МАСШТАБ</span><button id="reset-view" type="button">СБРОСИТЬ ВИД ↺</button></div>
+    </div>
+    <aside class="settings-panel">
+      <div class="panel-index" id="panel-index">МОДЕЛЬ 01 / 04</div>
+      <h2 id="model-title">Модель 01</h2>
+      <p class="model-description" id="model-description">Интерактивное предварительное представление модели.</p>
+      <div class="panel-rule"></div>
+      <div class="control-heading">ПАРАМЕТРЫ ПРОСМОТРА <span>02 / CONFIG</span></div>
+      <div id="controls"><div class="empty-controls">Настройки появятся после загрузки модели.</div></div>
+      <div class="panel-foot"><span>GIGA-NT / 3D</span><span id="model-status">ОЖИДАЕТ ЗАПУСКА</span></div>
+    </aside>
+  </section>
+  <div class="embed-actions">
+    <button class="start-preview" id="start-preview" type="button">ЗАГРУЗИТЬ 3D-ПРЕВЬЮ</button>
+    <a href="/test-configurators/" target="_blank" rel="noopener">ОТКРЫТЬ ПОЛНУЮ 3D-ЛАБОРАТОРИЮ ↗</a>
+  </div>
+</main>
+<script src="/static/libs/three.min.js"></script>
+<script src="/static/libs/OrbitControls.js"></script>
+<script src="/static/libs/GLTFLoader.js"></script>
+<script src="/test-configurators/assets/js/model-loader.js" defer></script>
+<script src="/test-configurators/configurator.js" defer></script>
+<script src="/test-configurators/assets/js/app.js" defer></script>
+</body>
+</html>
