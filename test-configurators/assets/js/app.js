@@ -8,7 +8,7 @@
   const tabs=[...document.querySelectorAll('.model-tab')],controls=document.getElementById('controls');
   const title=document.getElementById('model-title'),description=document.getElementById('model-description'),index=document.getElementById('panel-index'),kicker=document.getElementById('viewer-kicker'),status=document.getElementById('model-status');
   let active=null,requestId=0,loadedSettings=null,activeController=null;
-  function message(text,detail){const box=document.createElement('div');box.className='model-placeholder';const mark=document.createElement('div');mark.className='placeholder-symbol';mark.textContent='G';const h=document.createElement('strong');h.textContent=text;const p=document.createElement('p');p.textContent=detail;box.append(mark,h,p);document.getElementById('stage').append(box);}
+  function message(text,detail){const box=document.createElement('div');box.className='model-placeholder';const mark=document.createElement('div');mark.className='placeholder-symbol';mark.textContent='G';const h=document.createElement('strong');h.textContent=text;const p=document.createElement('p');p.textContent=detail;box.append(mark,h,p);document.getElementById('stage').append(box);return p;}
   function fieldLabel(text,value){const label=document.createElement('div');label.className='control-label';const name=document.createElement('span');name.textContent=text;const output=document.createElement('output');output.textContent=value;label.append(name,output);return {label,output};}
   function renderControls(settings){
     controls.innerHTML='';const defs=settings.controls||[];
