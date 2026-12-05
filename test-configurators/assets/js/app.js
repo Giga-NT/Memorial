@@ -7,7 +7,7 @@
   ];
   const tabs=[...document.querySelectorAll('.model-tab')],controls=document.getElementById('controls');
   const title=document.getElementById('model-title'),description=document.getElementById('model-description'),index=document.getElementById('panel-index'),kicker=document.getElementById('viewer-kicker'),status=document.getElementById('model-status');
-  let active=null,requestId=0,loadedSettings=null;
+  let active=null,requestId=0,loadedSettings=null,activeController=null;
   function message(text,detail){const box=document.createElement('div');box.className='model-placeholder';const mark=document.createElement('div');mark.className='placeholder-symbol';mark.textContent='G';const h=document.createElement('strong');h.textContent=text;const p=document.createElement('p');p.textContent=detail;box.append(mark,h,p);document.getElementById('stage').append(box);}
   function fieldLabel(text,value){const label=document.createElement('div');label.className='control-label';const name=document.createElement('span');name.textContent=text;const output=document.createElement('output');output.textContent=value;label.append(name,output);return {label,output};}
   function renderControls(settings){
@@ -29,16 +29,24 @@
     });
   }
   async function selectModel(folder){
+    if(activeController) activeController.abort();
+    activeController=new AbortController();
+    const controller=activeController;
     const model=models.find(m=>m.folder===folder)||models[0];active=model;const token=++requestId;
     tabs.forEach(tab=>tab.classList.toggle('active',tab.dataset.model===model.folder));
     title.textContent=model.title;description.textContent='Индивидуальная 3D-модель. Параметры загружаются из конфигурации модели.';index.textContent='МОДЕЛЬ '+model.number+' / 04';kicker.textContent='MODEL '+model.number+' / PREVIEW';status.textContent='ЗАГРУЗКА';controls.innerHTML='<div class="empty-controls">Загрузка настроек модели…</div>';
-    window.GigaViewer.clearModel();document.querySelector('#stage .model-placeholder')?.remove();message('Подключаем модель…','Загружаем настройки и 3D-файл из папки '+folder+'.');
+    window.GigaViewer.clearModel();document.querySelector('#stage .model-placeholder')?.remove();
+    const progressText=message('Подключаем модель…','Подготавливаем загрузку 3D-файла из папки '+folder+'.');
     try{
-      const result=await window.GigaModelLoader.load(folder);if(token!==requestId)return;
+      const result=await window.GigaModelLoader.load(folder,{signal:controller.signal,onProgress:progress=>{
+        if(token!==requestId)return;
+        if(progress.percent!==null){progressText.textContent='Загрузка модели: '+progress.percent+'%';status.textContent='ЗАГРУЗКА '+progress.percent+'%';}
+        else {progressText.textContent='Получено '+Math.round(progress.loaded/1048576)+' МБ';status.textContent='ЗАГРУЗКА';}
+      }});if(token!==requestId)return;
       const settings=result.settings;const loaded=result.scene;
       description.textContent=settings.description||'Индивидуальная 3D-модель.';loadedSettings=settings;
       document.querySelector('#stage .model-placeholder')?.remove();window.GigaViewer.setModel(loaded);renderControls(settings);status.textContent='МОДЕЛЬ ЗАГРУЖЕНА';
-    }catch(error){if(token!==requestId)return;controls.innerHTML='<div class="empty-controls">Параметры появятся после подключения GLB-файла.</div>';status.textContent='ОЖИДАЕТ GLB';message('Модель ещё не подключена',error.message+' Добавьте GLB в папку '+folder+' и укажите его имя в config.json.');}
+    }catch(error){if(token!==requestId || error.name==='AbortError')return;controls.innerHTML='<div class="empty-controls">Параметры появятся после подключения GLB-файла.</div>';status.textContent='ОЖИДАЕТ GLB';message('Модель ещё не подключена',error.message+' Добавьте GLB в папку '+folder+' и укажите его имя в config.json.');}
   }
   tabs.forEach(tab=>tab.addEventListener('click',()=>selectModel(tab.dataset.model)));
   document.getElementById('reset-view').addEventListener('click',()=>window.GigaViewer.resetView());
