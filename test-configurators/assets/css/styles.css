@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
 :root{--bg:#101010;--surface:#171716;--surface2:#1d1c1a;--line:#34312b;--gold:#b99a65;--gold-light:#d6bd8d;--text:#f0eee8;--muted:#99958c;--dim:#68645c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',Arial,sans-serif;font-size:14px}
 .site-header{height:82px;padding:0 5.3vw;border-bottom:1px solid #292722;display:flex;align-items:center;justify-content:space-between}
