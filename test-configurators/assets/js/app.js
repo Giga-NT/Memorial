@@ -50,5 +50,12 @@
   }
   tabs.forEach(tab=>tab.addEventListener('click',()=>selectModel(tab.dataset.model)));
   document.getElementById('reset-view').addEventListener('click',()=>window.GigaViewer.resetView());
-  selectModel(models[0].folder);
+  const startButton=document.getElementById('start-preview');
+  if(startButton){
+    startButton.addEventListener('click',()=>{
+      startButton.hidden=true;
+      selectModel(models[0].folder);
+    });
+  }
+  if(document.body.dataset.autoload!=='false') selectModel(models[0].folder);
 })();
