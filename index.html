@@ -1,136 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171b20">
-  <meta name="description" content="GIGA-NT — онлайн-конструктор мемориальных комплексов. Создайте проект памятника в 3D, подберите материалы и рассчитайте стоимость.">
-  <title>GIGA-NT — Мемориальный конструктор</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='80'%3E🪦%3C/text%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="Изготовление памятников и мемориальных комплексов из гранита. Индивидуальные проекты, гравировка, благоустройство и установка.">
+  <title>GIGA-NT — Памятники и мемориальные комплексы</title>
+  <link rel="icon" href="/static/images/logo.svg" type="image/svg+xml">
   <style>
-    :root{color-scheme:dark;--bg:#171b20;--panel:#20262d;--panel2:#252d35;--text:#f4f2ed;--muted:#a9b0b5;--teal:#00a896;--gold:#c9a66b;--line:rgba(255,255,255,.1)}
+    :root{--ink:#252a29;--muted:#737a76;--paper:#f5f4f0;--white:#fff;--line:#e5e3dc;--green:#176f64;--green-dark:#10574f;--sand:#c5ad82;--soft:#e9eee9;--shadow:0 18px 48px rgba(30,39,35,.1)}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 22%,rgba(0,168,150,.13),transparent 34%),radial-gradient(ellipse at 12% 85%,rgba(201,166,107,.08),transparent 30%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
     a{color:inherit;text-decoration:none}
-    .shell{width:min(1160px,calc(100% - 48px));margin:0 auto}
-    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand-mark{width:42px;height:42px;color:#e9e6df}
-    .brand-copy strong{display:block;font-size:15px;letter-spacing:.2em}
-    .brand-copy small{display:block;margin-top:4px;color:#9ba3a8;font-size:9px;letter-spacing:.16em}
-    .header-note{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-    main{padding:68px 0 76px}
-    .hero{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:42px;min-height:480px}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
-    h1{max-width:650px;margin:22px 0 20px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,5.5vw,68px);font-weight:400;line-height:1.06;letter-spacing:-.035em}
-    h1 span{color:var(--gold)}
-    .lead{max-width:520px;color:#b7bec2;font-size:17px;line-height:1.75}
-    .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:34px}
-    .primary{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:54px;padding:0 24px;border:1px solid #11b5a3;border-radius:8px;background:linear-gradient(135deg,#00a896,#008f80);color:white;font-size:14px;font-weight:700;box-shadow:0 12px 34px rgba(0,168,150,.2);transition:.2s}
-    .primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(0,168,150,.3)}
-    .primary svg{width:18px;height:18px}
-    .secondary{padding:14px 4px;color:#c2c8ca;font-size:13px}
-    .secondary:hover{color:white}
-    .trust{display:flex;gap:22px;margin-top:34px;color:#8e989e;font-size:11px}
-    .trust span{display:flex;align-items:center;gap:7px}
-    .trust i{width:5px;height:5px;border-radius:50%;background:var(--teal)}
-    .visual{position:relative;min-height:440px;display:grid;place-items:center;isolation:isolate}
-    .visual:before{content:"";position:absolute;width:82%;aspect-ratio:1;border:1px solid rgba(201,166,107,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(201,166,107,.025),0 0 0 68px rgba(201,166,107,.018);z-index:-1}
-    .visual-card{position:relative;width:min(100%,440px);height:410px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.015));box-shadow:0 28px 80px rgba(0,0,0,.35);display:grid;place-items:center}
-    .visual-card:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(10,14,17,.72));pointer-events:none}
-    .visual-label{position:absolute;z-index:2;left:24px;bottom:22px;color:#d8d3c9;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-    .monument{position:relative;width:225px;height:310px;filter:drop-shadow(0 25px 22px rgba(0,0,0,.38));transform:translateY(-8px)}
-    .stone{position:absolute;left:50%;transform:translateX(-50%);background:linear-gradient(100deg,#343b40,#737b7e 38%,#424a4e 75%,#252c30);border:1px solid rgba(255,255,255,.28)}
-    .stele{top:12px;width:148px;height:206px;border-radius:74px 74px 5px 5px;clip-path:polygon(13% 0,87% 0,100% 9%,100% 100%,0 100%,0 9%);box-shadow:inset 10px 0 16px rgba(255,255,255,.12),inset -12px 0 18px rgba(0,0,0,.3)}
-    .stele:after{content:"";position:absolute;left:50%;top:32px;transform:translateX(-50%);width:2px;height:138px;background:linear-gradient(transparent,rgba(201,166,107,.8),transparent);opacity:.8}
-    .inscription{position:absolute;z-index:1;top:92px;left:50%;transform:translateX(-50%);width:100px;text-align:center;color:#d7c8a8;font-family:Georgia,serif;font-size:12px;letter-spacing:.12em;line-height:1.8}
-    .pedestal{top:218px;width:178px;height:30px;background:linear-gradient(90deg,#292f33,#81898b 40%,#343b3f);border-radius:2px}
-    .base{top:249px;width:218px;height:20px;background:linear-gradient(90deg,#20272b,#687175 45%,#252c30);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
-    .ground{position:absolute;bottom:54px;width:300px;height:28px;border-radius:50%;background:rgba(0,0,0,.3);filter:blur(12px)}
-    .visual-glint{position:absolute;top:42px;right:46px;width:90px;height:90px;border-radius:50%;background:rgba(201,166,107,.12);filter:blur(28px)}
-    .section-head{text-align:center;margin:4px auto 34px}
-    .section-head .eyebrow{justify-content:center}
-    h2{margin:14px 0 10px;font-family:Georgia,serif;font-weight:400;font-size:34px}
-    .section-head p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .feature{min-height:170px;padding:25px;border:1px solid var(--line);border-radius:12px;background:rgba(32,38,45,.72)}
-    .feature-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:18px;border:1px solid rgba(0,168,150,.3);border-radius:10px;color:#36c6b6;background:rgba(0,168,150,.08);font-size:17px}
-    .feature h3{margin:0 0 8px;font-size:15px;font-weight:650}
-    .feature p{margin:0;color:#9da7ac;font-size:13px;line-height:1.65}
-    .bottom-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:54px;padding:28px 32px;border:1px solid rgba(201,166,107,.2);border-radius:14px;background:linear-gradient(110deg,rgba(201,166,107,.08),rgba(0,168,150,.06))}
-    .bottom-cta strong{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400}
-    .bottom-cta p{margin:7px 0 0;color:var(--muted);font-size:13px}
-    footer{padding:22px 0 30px;border-top:1px solid var(--line);color:#778187;font-size:11px;display:flex;justify-content:space-between;gap:18px}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:12px}.visual{min-height:380px}.visual-card{height:360px;max-width:400px}.monument{transform:scale(.88)}main{padding-top:48px}.features{grid-template-columns:1fr}.feature{min-height:0}.bottom-cta{align-items:flex-start;flex-direction:column}.header-note{display:none}}
-    @media(max-width:480px){.shell{width:min(100% - 32px,1160px)}header{height:70px}.brand-mark{width:36px;height:36px}.brand-copy strong{font-size:13px}main{padding:42px 0 54px}h1{font-size:43px}.lead{font-size:15px}.trust{gap:12px;flex-wrap:wrap}.visual{min-height:330px}.visual-card{height:320px}.bottom-cta{padding:22px}footer{flex-direction:column}}
+    img{display:block;max-width:100%}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+    .topline{background:#252b29;color:#d9ddd9;font-size:11px;letter-spacing:.04em}
+    .topline-inner{min-height:36px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .topline span{opacity:.85}
+    header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .head{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .brand img{width:48px;height:48px;object-fit:contain}
+    .brand strong{display:block;font-size:17px;letter-spacing:.12em}
+    .brand small{display:block;margin-top:4px;color:#858b86;font-size:9px;letter-spacing:.14em}
+    nav{display:flex;align-items:center;gap:26px}
+    nav a{font-size:12px;font-weight:700;color:#4d5550;transition:color .2s}
+    nav a:hover{color:var(--green)}
+    .head-action{display:flex;align-items:center;gap:14px}
+    .head-action .caption{font-size:10px;color:var(--muted);line-height:1.5;text-align:right}
+    .head-action .caption b{display:block;color:var(--ink);font-size:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 21px;border:1px solid var(--green);border-radius:3px;background:var(--green);color:#fff;font-size:12px;font-weight:700;letter-spacing:.03em;transition:background .2s,transform .2s}
+    .btn:hover{background:var(--green-dark);transform:translateY(-1px)}
+    .btn-outline{background:transparent;color:var(--green)}
+    .btn-outline:hover{background:var(--green);color:#fff}
+    .hero{padding:46px 0 54px;background:linear-gradient(110deg,#f5f4f0 0%,#f5f4f0 54%,#e9ece7 54%,#e9ece7 100%)}
+    .hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+    .kicker{display:flex;align-items:center;gap:10px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .kicker:before{content:"";width:28px;height:1px;background:var(--sand)}
+    h1,h2,h3,p{margin-top:0}
+    h1{max-width:520px;margin:20px 0 18px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,5vw,61px);font-weight:400;line-height:1.08;letter-spacing:-.035em}
+    h1 em{font-style:normal;color:var(--green)}
+    .hero-copy>p{max-width:480px;color:#6c746f;font-size:15px;line-height:1.8}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .benefits{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;padding-top:22px;border-top:1px solid #deded6}
+    .benefits span{display:flex;align-items:center;gap:8px;color:#65706a;font-size:10px}
+    .benefits i{width:6px;height:6px;background:var(--green);border-radius:50%}
+    .hero-photo{height:440px;position:relative;overflow:hidden;background:#d8d9d4;box-shadow:var(--shadow)}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .photo-note{position:absolute;left:20px;bottom:20px;padding:13px 16px;background:rgba(255,255,255,.93);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+    .photo-note b{display:block;margin-top:4px;font-family:Georgia,serif;font-size:18px;letter-spacing:0;text-transform:none}
+    .section{padding:76px 0}
+    .section-white{background:#fff}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+    .section-head h2{margin:12px 0 0;font-family:Georgia,serif;font-size:38px;font-weight:400;letter-spacing:-.025em}
+    .section-head p{max-width:390px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{background:#f8f8f5;border:1px solid #e9e8e2;transition:transform .2s,box-shadow .2s}
+    .product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .product-image{height:245px;background:#e9eae6;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .product-image img{width:100%;height:100%;object-fit:cover}
+    .product-info{padding:20px 21px 22px}
+    .product-info small{color:var(--green);font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    .product-info h3{margin:9px 0 8px;font-family:Georgia,serif;font-size:22px;font-weight:400}
+    .product-info p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.65}
+    .text-link{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:700}
+    .text-link span{font-size:16px;transition:transform .2s}
+    .text-link:hover span{transform:translateX(4px)}
+    .catalog-foot{text-align:center;margin-top:30px}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dfe3dd;border:1px solid #dfe3dd}
+    .service{min-height:170px;padding:24px 21px;background:#f7f8f5}
+    .service .num{color:#a58f68;font-family:Georgia,serif;font-size:22px}
+    .service h3{margin:17px 0 8px;font-size:14px}
+    .service p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+    .about-visual{min-height:355px;position:relative;background:#e5e8e2;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .about-visual img{width:100%;height:355px;object-fit:cover}
+    .about-copy h2{margin:14px 0 18px;font-family:Georgia,serif;font-size:39px;font-weight:400;line-height:1.15}
+    .about-copy p{color:var(--muted);font-size:13px;line-height:1.8}
+    .points{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
+    .point{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:#505a54;line-height:1.5}
+    .point i{width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:#e2eee8;color:var(--green);font-style:normal;text-align:center;line-height:18px}
+    .builder{background:#202825;color:#fff;padding:54px 0}
+    .builder-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
+    .builder .kicker{color:#b8c9be}
+    .builder h2{margin:13px 0 9px;font-family:Georgia,serif;font-size:34px;font-weight:400}
+    .builder p{max-width:600px;margin:0;color:#b5beb8;font-size:13px;line-height:1.7}
+    .builder .btn{white-space:nowrap;background:#168274;border-color:#168274}
+    footer{background:#171d1a;color:#d5dbd6;padding:34px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .footer-brand{font-size:13px;letter-spacing:.12em;font-weight:700}
+    .footer-brand small{display:block;margin-top:6px;color:#87928b;font-size:9px;font-weight:400;letter-spacing:.08em}
+    footer p{max-width:440px;margin:0;color:#89948d;font-size:10px;line-height:1.7;text-align:right}
+    @media(max-width:980px){nav{gap:14px}.head-action .caption{display:none}.hero-grid{gap:28px}.hero-photo{height:380px}.services{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:720px){.wrap{width:calc(100% - 32px)}.topline-inner{justify-content:center}.topline-inner span:last-child{display:none}.head{min-height:70px;flex-wrap:wrap;padding:10px 0}.brand img{width:40px;height:40px}nav{order:3;width:100%;overflow:auto;padding:8px 0 5px;gap:20px}nav a{white-space:nowrap}.head-action .btn{min-height:40px;padding:0 12px;font-size:10px}.hero{padding:36px 0 42px;background:#f5f4f0}.hero-grid{grid-template-columns:1fr;gap:28px}h1{font-size:44px}.hero-photo{height:330px}.section{padding:55px 0}.section-head{display:block}.section-head h2{font-size:32px}.section-head p{margin-top:12px}.catalog{grid-template-columns:1fr 1fr;gap:12px}.product-image{height:180px}.product-info{padding:15px}.product-info h3{font-size:18px}.services{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:28px}.about-visual,.about-visual img{min-height:280px;height:280px}.about-copy h2{font-size:33px}.builder-inner{align-items:flex-start;flex-direction:column}.builder h2{font-size:30px}.footer-inner{align-items:flex-start;flex-direction:column}footer p{text-align:left}}
+    @media(max-width:440px){.catalog{grid-template-columns:1fr}.product-image{height:230px}.hero-actions .btn{width:100%}.benefits{gap:12px}.points{grid-template-columns:1fr}.services{grid-template-columns:1fr 1fr}.service{padding:18px 14px}.service h3{font-size:12px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header>
+  <div class="topline"><div class="wrap topline-inner"><span>Изготовление памятников и мемориальных комплексов</span><span>Индивидуальный подход · Работа с натуральным камнем</span></div></div>
+  <header>
+    <div class="wrap head">
       <a class="brand" href="/" aria-label="GIGA-NT — главная">
-        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
-          <path d="M8 36V18.5C8 10.5 14.2 5 22 5s14 5.5 14 13.5V36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M13 36V19c0-5.2 3.7-8.7 9-8.7s9 3.5 9 8.7v17" fill="none" stroke="#c9a66b" stroke-width="1.6"/>
-          <path d="M5 36h34M17 23h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="22" cy="18" r="2" fill="#c9a66b"/>
-        </svg>
-        <span class="brand-copy"><strong>GIGA-NT</strong><small>МЕМОРИАЛЬНЫЙ КОНСТРУКТОР</small></span>
+        <img src="/static/images/logo.svg" alt="GIGA-NT">
+        <span><strong>GIGA-NT</strong><small>ПАМЯТНИКИ И МЕМОРИАЛЫ</small></span>
       </a>
-      <div class="header-note">Проектирование мемориальных комплексов</div>
-    </header>
+      <nav aria-label="Основная навигация">
+        <a href="#catalog">ПАМЯТНИКИ</a>
+        <a href="#services">УСЛУГИ</a>
+        <a href="#about">О МАСТЕРСКОЙ</a>
+        <a href="#contacts">КОНТАКТЫ</a>
+      </nav>
+      <div class="head-action">
+        <div class="caption">Хотите обсудить проект?<b>Оставьте заявку</b></div>
+        <a class="btn" href="/constructor.html">РАССЧИТАТЬ ПРОЕКТ</a>
+      </div>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow">Онлайн-конструктор памятников</div>
-          <h1>Создайте проект,<br><span>который сохранит память</span></h1>
-          <p class="lead">Продумайте мемориальный комплекс в деталях: выберите форму стелы, сочетание материалов и элементы оформления. Сразу увидите результат в 3D и предварительную стоимость.</p>
-          <div class="actions">
-            <a class="primary" href="/constructor.html">
-              Перейти в 3D-конструктор
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="secondary" href="#possibilities">Как это работает <span aria-hidden="true">↓</span></a>
+          <div class="kicker">Память, воплощённая в камне</div>
+          <h1>Памятники из гранита <em>на долгие годы</em></h1>
+          <p>Изготавливаем памятники и мемориальные комплексы с вниманием к каждой детали. Помогаем подобрать форму, камень и оформление, чтобы создать достойное и индивидуальное решение.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#catalog">СМОТРЕТЬ ПАМЯТНИКИ <span>→</span></a>
+            <a class="btn btn-outline" href="/constructor.html">СОЗДАТЬ 3D-МАКЕТ</a>
           </div>
-          <div class="trust"><span><i></i> 3D-визуализация в реальном времени</span><span><i></i> Расчёт стоимости проекта</span></div>
+          <div class="benefits"><span><i></i> Индивидуальные проекты</span><span><i></i> Гравировка и оформление</span><span><i></i> Комплексные решения</span></div>
         </div>
-
-        <div class="visual" aria-label="Иллюстрация гранитного памятника">
-          <div class="visual-card">
-            <div class="visual-glint"></div><div class="ground"></div>
-            <div class="monument" aria-hidden="true">
-              <div class="stone stele"></div>
-              <div class="inscription">ПАМЯТЬ<br>ЖИВЁТ<br>ВСЕГДА</div>
-              <div class="stone pedestal"></div><div class="stone base"></div>
-            </div>
-            <div class="visual-label">GIGA-NT · 3D memorial studio</div>
-          </div>
+        <div class="hero-photo">
+          <img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Пример модели памятника из каталога">
+          <div class="photo-note">Мемориальные изделия<b>Продуманные детали. Сдержанная эстетика.</b></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="possibilities">
+    <section class="section section-white" id="catalog">
+      <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">Возможности конструктора</div>
-          <h2>От идеи до готового проекта</h2>
-          <p>Все основные решения собраны в одном удобном пространстве.</p>
+          <div><div class="kicker">Каталог изделий</div><h2>Памятники и мемориальные комплексы</h2></div>
+          <p>Подберите подходящий вариант или возьмите понравившуюся идею за основу индивидуального проекта.</p>
         </div>
-        <div class="features">
-          <article class="feature"><div class="feature-icon">◇</div><h3>Соберите композицию</h3><p>Настройте стелу, основание, цветник, ограду и дополнительные элементы мемориального комплекса.</p></article>
-          <article class="feature"><div class="feature-icon">▧</div><h3>Подберите материалы</h3><p>Сравните варианты гранита, формы и оформление, рассматривая результат в объёмной сцене.</p></article>
-          <article class="feature"><div class="feature-icon">₽</div><h3>Оцените стоимость</h3><p>Следите за предварительной стоимостью и сохраните собранный проект для дальнейшей работы.</p></article>
+        <div class="catalog">
+          <article class="product">
+            <div class="product-image"><img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Модель памятника из каталога"></div>
+            <div class="product-info"><small>Классические формы</small><h3>Одинарные памятники</h3><p>Сдержанные вертикальные решения с возможностью индивидуального оформления.</p><a class="text-link" href="/constructor.html">ПОДОБРАТЬ ВАРИАНТ <span>→</span></a></div>
+          </article>
+          <article class="product">
+            <div class="product-image"><img src="/storage/models/previews/catalog_preview_f4ef71ef80e248a6b942cb2c62564a49.png" alt="Модель мемориального изделия из каталога"></div>
+            <div class="product-info"><small>Семейные решения</small><h3>Двойные памятники</h3><p>Горизонтальные композиции и решения для семейных захоронений.</p><a class="text-link" href="/constructor.html">ПОДОБРАТЬ ВАРИАНТ <span>→</span></a></div>
+          </article>
+          <article class="product">
+            <div class="product-image"><img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Модель мемориального комплекса"></div>
+            <div class="product-info"><small>Индивидуальное изготовление</small><h3>Мемориальные комплексы</h3><p>Цельные композиции с цветниками, плитами, оградами и дополнительными элементами.</p><a class="text-link" href="/constructor.html">СОБРАТЬ КОМПОЗИЦИЮ <span>→</span></a></div>
+          </article>
         </div>
-        <div class="bottom-cta">
-          <div><strong>Начните с чистого проекта</strong><p>Откройте конструктор — все настройки можно будет изменить по ходу работы.</p></div>
-          <a class="primary" href="/constructor.html">Создать проект <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </main>
+        <div class="catalog-foot"><a class="btn btn-outline" href="/constructor.html">ПОСМОТРЕТЬ ВАРИАНТЫ В 3D-КОНСТРУКТОРЕ</a></div>
+      </div>
+    </section>
 
-    <footer><span>© GIGA-NT · Мемориальный конструктор</span><span>Инструмент визуального проектирования</span></footer>
-  </div>
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">Полный цикл работ</div><h2>Изготовление и оформление</h2></div>
+          <p>Помогаем пройти путь от выбора памятника и материала до готового мемориального пространства.</p>
+        </div>
+        <div class="services">
+          <article class="service"><div class="num">01</div><h3>Изготовление памятников</h3><p>Стандартные формы и изделия по индивидуальным эскизам.</p></article>
+          <article class="service"><div class="num">02</div><h3>Гравировка и портреты</h3><p>Надписи, портреты и декоративные элементы оформления.</p></article>
+          <article class="service"><div class="num">03</div><h3>3D-резка и фигурные формы</h3><p>Объёмные детали и выразительные художественные решения.</p></article>
+          <article class="service"><div class="num">04</div><h3>Благоустройство и установка</h3><p>Комплексное оформление места захоронения и монтаж.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="about">
+      <div class="wrap about">
+        <div class="about-visual"><img src="/storage/models/previews/catalog_preview_f4ef71ef80e248a6b942cb2c62564a49.png" alt="Пример мемориального изделия"></div>
+        <div class="about-copy">
+          <div class="kicker">Внимание к каждой детали</div>
+          <h2>Не просто изделие, а память на поколения</h2>
+          <p>Каждый проект начинается с разговора. Мы помогаем определиться с формой и размерами, подобрать материал и продумать оформление. Можно выбрать готовое решение или создать собственную композицию.</p>
+          <div class="points">
+            <div class="point"><i>✓</i><span>Подбор формы и материала</span></div>
+            <div class="point"><i>✓</i><span>Индивидуальное оформление</span></div>
+            <div class="point"><i>✓</i><span>Визуализация проекта в 3D</span></div>
+            <div class="point"><i>✓</i><span>Расчёт комплектации и стоимости</span></div>
+          </div>
+          <div style="margin-top:26px"><a class="btn" href="/constructor.html">ОБСУДИТЬ СВОЙ ПРОЕКТ</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="builder">
+      <div class="wrap builder-inner">
+        <div><div class="kicker">Дополнительная возможность</div><h2>Хотите заранее увидеть будущий памятник?</h2><p>Воспользуйтесь 3D-конструктором: соберите композицию, настройте элементы и получите предварительное представление о проекте.</p></div>
+        <a class="btn" href="/constructor.html">ОТКРЫТЬ 3D-КОНСТРУКТОР <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">GIGA-NT<small>ПАМЯТНИКИ И МЕМОРИАЛЬНЫЕ КОМПЛЕКСЫ</small></div>
+      <p>Для обсуждения изготовления памятника, индивидуального проекта или расчёта комплектации перейдите в конструктор и отправьте заявку.</p>
+    </div>
+  </footer>
 </body>
 </html>
