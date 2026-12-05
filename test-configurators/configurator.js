@@ -28,7 +28,7 @@ function addStone(parent,w,h,d,x,y,shape,mat){
  else if(shape==='wave'){s.moveTo(-half,0);s.lineTo(half,0);s.lineTo(half,top*.72);s.quadraticCurveTo(0,top*1.08,-half,top*.82);}
  else{s.moveTo(-half,0);s.lineTo(half,0);s.lineTo(half,top);s.lineTo(-half,top);}
  const geo=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.018,bevelThickness:.018});geo.computeVertexNormals();
- const mesh=new THREE.Mesh(geo,mat);mesh.position.set(x,y,z-d/2);parent.add(mesh);return mesh;
+ const mesh=new THREE.Mesh(geo,mat);mesh.position.set(x,y,-d/2);parent.add(mesh);return mesh;
 }
 function clear(){while(root.children.length){const o=root.children.pop();o.geometry?.dispose();}}
 function build(){
