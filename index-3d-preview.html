@@ -84,19 +84,7 @@ footer{background:#101815;color:#fff;padding:30px 0}.footer-inner{display:flex;j
     <p class="preview-note">3D-модель загружается только после нажатия кнопки внутри превью. Это помогает не замедлять первоначальное открытие главной страницы.</p>
   </div>
 </section>
-<script>
-(function(){
-  const frame=document.getElementById('giga-3d-preview');
-  if(!frame)return;
-  const load=()=>{if(frame.dataset.loaded)return;frame.dataset.loaded='1';frame.src=frame.dataset.src;};
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(entry=>entry.isIntersecting)){load();observer.disconnect();}
-    },{rootMargin:'250px'});
-    observer.observe(frame);
-  }else{frame.src=frame.dataset.src;}
-})();
-</script>
+<script src="/test-configurators/assets/js/homepage-preview.js" defer></script>
 
 <section class="section section-soft" id="portfolio"><div class="container">
 <div class="section-title"><div><div class="eyebrow">Примеры оформления</div><h2>Наши работы</h2></div><p>Посмотрите, как могут выглядеть памятники и мемориальные композиции в готовом исполнении. Эти изображения — концептуальные визуализации для демонстрации вариантов дизайна.</p></div>
