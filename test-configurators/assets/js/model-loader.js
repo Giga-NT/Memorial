@@ -1,13 +1,15 @@
 (function(){
   const loader=window.THREE&&THREE.GLTFLoader?new THREE.GLTFLoader():null;
-  async function load(config){
+  async function load(folder){
     if(!loader)throw new Error('GLTFLoader не подключён. Проверьте /static/libs/GLTFLoader.js');
-    const response=await fetch(config.configUrl,{cache:'no-store'});
-    if(!response.ok)throw new Error('Не удалось прочитать конфигурацию: '+config.configUrl);
+    const configUrl='/test-configurators/models/'+encodeURIComponent(folder)+'/config.json';
+    const response=await fetch(configUrl,{cache:'no-store'});
+    if(!response.ok)throw new Error('В папке '+folder+' пока нет config.json.');
     const settings=await response.json();
-    const path=settings.model;
-    if(!path)throw new Error('В config.json не указан путь к модели.');
-    return new Promise((resolve,reject)=>loader.load(path,gltf=>resolve({scene:gltf.scene,settings}),undefined,error=>reject(new Error('Не удалось загрузить '+path+': '+(error&&error.message?error.message:'ошибка GLB')))));
+    if(!settings.model)throw new Error('В config.json не указано имя GLB-файла.');
+    const path='/test-configurators/models/'+encodeURIComponent(folder)+'/'+settings.model.split('/').map(encodeURIComponent).join('/');
+    const scene=await new Promise((resolve,reject)=>loader.load(path,gltf=>resolve(gltf.scene),undefined,error=>reject(new Error('Файл модели не найден или не читается: '+settings.model))));
+    return {scene,settings};
   }
   window.GigaModelLoader={load};
 })();
