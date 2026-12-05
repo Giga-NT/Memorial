@@ -3,27 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GIGA-NT — тестовые 3D-конфигураторы</title>
-<link rel="stylesheet" href="/test-configurators/styles.css">
+<meta name="theme-color" content="#111111">
+<title>GIGA-NT — 3D-лаборатория</title>
+<link rel="stylesheet" href="/test-configurators/assets/css/styles.css">
 </head>
 <body>
-<header><div class="logo">GIGA<span>-</span>NT</div><small>ЛАБОРАТОРИЯ 3D · ТЕСТОВЫЕ МОДЕЛИ</small></header>
+<header class="site-header">
+  <a class="brand" href="/test-configurators/" aria-label="GIGA-NT"><span>GIGA</span><i>—</i><span>NT</span></a>
+  <div class="header-note">МЕМОРИАЛЬНАЯ АРХИТЕКТУРА <b>·</b> 3D LAB</div>
+  <a class="header-link" href="/">ОСНОВНОЙ САЙТ <span>↗</span></a>
+</header>
 <main>
- <div class="intro"><div class="eyebrow">Интерактивная демонстрация</div><h1>Выберите памятник и настройте его</h1><p>Четыре независимых тестовых конфигуратора. Меняйте габариты, материал и элементы комплектации — геометрия модели перестраивается прямо в 3D-окне. Это процедурные демонстрационные модели, не готовые товарные позиции.</p></div>
- <div class="tabs" id="tabs">
-  <button class="tab active" data-kind="classic"><strong>01 · Классический</strong><small>Стела и подставка</small></button>
-  <button class="tab" data-kind="double"><strong>02 · Двойной</strong><small>Парная композиция</small></button>
-  <button class="tab" data-kind="art"><strong>03 · Фигурный</strong><small>Авторский силуэт</small></button>
-  <button class="tab" data-kind="complex"><strong>04 · Комплекс</strong><small>Полная композиция</small></button>
- </div>
- <div class="workspace">
-  <div class="viewer"><div class="viewer-label" id="model-label">01 / CLASSIC STELE</div><div id="stage"></div><div class="viewer-hint">Зажмите мышь или коснитесь экрана, чтобы вращать · колесо — масштаб</div><div class="view-actions"><button id="reset">Сбросить вид</button></div></div>
-  <aside class="panel"><h2 id="config-title">Классический памятник</h2><p id="config-description">Базовая конфигурация одиночной стелы.</p><div id="controls"></div><div class="summary" id="summary">Параметры демонстрационной модели</div></aside>
- </div>
- <div class="notice">ТЕСТОВЫЙ РАЗДЕЛ. Все размеры условные и приведены для проверки интерфейса. Перед использованием в коммерческом каталоге геометрию и параметры необходимо согласовать с производством.</div>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span></span> ИНТЕРАКТИВНАЯ 3D-ЛАБОРАТОРИЯ</div>
+      <h1>Форма. Материал.<br><em>Память.</em></h1>
+      <p>Выберите модель, чтобы открыть её конфигуратор. Все четыре направления работают в едином интерфейсе — с общей системой просмотра и индивидуальными настройками.</p>
+    </div>
+    <div class="hero-mark" aria-hidden="true"><div class="mark-ring"></div><div class="mark-core">G</div><span>GIGA-NT<br>EST. 2008</span></div>
+  </section>
+  <section class="catalog-section">
+    <div class="section-heading"><div><div class="eyebrow">01 / КАТАЛОГ МОДЕЛЕЙ</div><h2>Выберите композицию</h2></div><div class="section-caption">ЧЕТЫРЕ МОДЕЛИ <b>—</b> ОДНА СИСТЕМА</div></div>
+    <nav class="model-tabs" id="model-tabs" aria-label="Выбор модели">
+      <button class="model-tab active" data-model="Тестовая1"><span class="tab-number">01</span><span class="tab-name">Модель 01</span><span class="tab-type">КЛАССИКА</span></button>
+      <button class="model-tab" data-model="Тестовая2"><span class="tab-number">02</span><span class="tab-name">Модель 02</span><span class="tab-type">ДВОЙНАЯ</span></button>
+      <button class="model-tab" data-model="Тестовая3"><span class="tab-number">03</span><span class="tab-name">Модель 03</span><span class="tab-type">АВТОРСКАЯ</span></button>
+      <button class="model-tab" data-model="Тестовая4"><span class="tab-number">04</span><span class="tab-name">Модель 04</span><span class="tab-type">КОМПЛЕКС</span></button>
+    </nav>
+  </section>
+  <section class="configurator" aria-label="3D-конфигуратор">
+    <div class="viewer">
+      <div class="viewer-top"><div><span class="live-dot"></span><span id="viewer-kicker">MODEL 01 / PREVIEW</span></div><span>3D INTERACTIVE VIEW</span></div>
+      <div id="stage"><div class="model-placeholder"><div class="placeholder-symbol">G</div><strong>Модель ожидает подключения</strong><p>Поместите файл model.glb в папку выбранной модели.</p></div></div>
+      <div class="viewer-bottom"><span>DRAG — ВРАЩЕНИЕ <b>·</b> SCROLL — МАСШТАБ</span><button id="reset-view" type="button">СБРОСИТЬ ВИД ↺</button></div>
+    </div>
+    <aside class="settings-panel">
+      <div class="panel-index" id="panel-index">МОДЕЛЬ 01 / 04</div>
+      <h2 id="model-title">Модель 01</h2>
+      <p class="model-description" id="model-description">Индивидуальная 3D-модель.</p>
+      <div class="panel-rule"></div>
+      <div class="control-heading">ПАРАМЕТРЫ ПРОСМОТРА <span>02 / CONFIG</span></div>
+      <div id="controls">
+        <div class="empty-controls">Настройки появятся после загрузки конфигурации.</div>
+      </div>
+      <div class="panel-foot"><span>GIGA-NT / 3D LAB</span><span id="model-status">ОЖИДАЕТ МОДЕЛЬ</span></div>
+    </aside>
+  </section>
+  <section class="disclaimer"><span>ВАЖНО</span><p>Тестовая среда. Геометрия, материалы и доступные параметры зависят от подключённой модели. Перед публикацией в основном каталоге необходимо проверить точность размеров и производственные характеристики.</p></section>
 </main>
+<footer><span>© GIGA-NT</span><span>МЕМОРИАЛЬНАЯ АРХИТЕКТУРА</span><span>ТЕСТОВАЯ 3D-СРЕДА</span></footer>
 <script src="/static/libs/three.min.js"></script>
 <script src="/static/libs/OrbitControls.js"></script>
+<script src="/static/libs/GLTFLoader.js"></script>
+<script src="/test-configurators/assets/js/model-loader.js" defer></script>
 <script src="/test-configurators/configurator.js" defer></script>
+<script src="/test-configurators/assets/js/app.js" defer></script>
 </body>
 </html>
