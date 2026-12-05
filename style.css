@@ -3091,3 +3091,66 @@ a:hover { color: #fff0b0; }
         font-size: 11px;
     }
 }
+
+
+/* ============================================================
+   MOBILE TOPBAR FIX
+   Keep the brand between the menu button and quick actions.
+   The previous absolutely-centered brand could overlap controls
+   on narrow screens (especially 320–420 px).
+   ============================================================ */
+@media (max-width: 768px) {
+    .top-bar {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr) max-content;
+        align-items: start;
+        column-gap: 6px;
+    }
+
+    .brand-lockup {
+        position: static;
+        grid-column: 2;
+        justify-self: center;
+        align-self: start;
+        left: auto;
+        top: auto;
+        margin: 0;
+        max-width: 100%;
+        transform: none;
+        transform-origin: center;
+    }
+
+    .quick-actions {
+        grid-column: 3;
+        justify-self: end;
+        align-self: start;
+        width: max-content;
+        max-width: 100%;
+        margin: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .top-bar {
+        grid-template-columns: 34px minmax(0, 1fr) max-content;
+        column-gap: 5px;
+    }
+
+    .brand-lockup {
+        padding: 3px 5px;
+        gap: 4px;
+        transform: none;
+    }
+
+    .brand-copy small {
+        display: none;
+    }
+
+    .brand-copy strong {
+        font-size: 11px;
+    }
+
+    .quick-actions {
+        width: max-content;
+    }
+}
