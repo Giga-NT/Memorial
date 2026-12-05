@@ -161,10 +161,28 @@ app.use(cors());
 // ============================================
 
 app.use((req, res, next) => {
+    // Тестовый 3D-конфигуратор: отдельная CSP без inline/eval и с поддержкой blob URL Three.js.
+    const isTestConfigurator = req.path === '/test-configurators' ||
+        req.path === '/test-configurators/' ||
+        req.path === '/test-configurators/index.html';
+
     // Определяем, это HTML страница или нет
     const isHTML = req.path.endsWith('.html') || req.path === '/' || req.path === '/index.html' || req.path === '/admin' || req.path === '/admin.html';
-    
-    if (isHTML) {
+
+    if (isTestConfigurator) {
+        res.setHeader('Content-Security-Policy', [
+            "default-src 'self'",
+            "script-src 'self'",
+            "style-src 'self'",
+            "img-src 'self' data: blob:",
+            "connect-src 'self' blob:",
+            "font-src 'self' data:",
+            "worker-src 'self' blob:",
+            "base-uri 'self'",
+            "object-src 'none'",
+            "frame-ancestors 'self'"
+        ].join('; '));
+    } else if (isHTML) {
         // Разрешаем загрузку из CDN
         res.setHeader('Content-Security-Policy', [
             "default-src 'self'",
