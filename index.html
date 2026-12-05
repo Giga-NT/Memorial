@@ -1,214 +1,110 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f4f0">
-  <meta name="description" content="Изготовление памятников и мемориальных комплексов из гранита. Индивидуальные проекты, гравировка, благоустройство и установка.">
-  <title>GIGA-NT — Памятники и мемориальные комплексы</title>
-  <link rel="icon" href="/static/images/logo.svg" type="image/svg+xml">
-  <style>
-    :root{--ink:#252a29;--muted:#737a76;--paper:#f5f4f0;--white:#fff;--line:#e5e3dc;--green:#176f64;--green-dark:#10574f;--sand:#c5ad82;--soft:#e9eee9;--shadow:0 18px 48px rgba(30,39,35,.1)}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-    a{color:inherit;text-decoration:none}
-    img{display:block;max-width:100%}
-    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}
-    .topline{background:#252b29;color:#d9ddd9;font-size:11px;letter-spacing:.04em}
-    .topline-inner{min-height:36px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .topline span{opacity:.85}
-    header{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
-    .head{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-    .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-    .brand img{width:48px;height:48px;object-fit:contain}
-    .brand strong{display:block;font-size:17px;letter-spacing:.12em}
-    .brand small{display:block;margin-top:4px;color:#858b86;font-size:9px;letter-spacing:.14em}
-    nav{display:flex;align-items:center;gap:26px}
-    nav a{font-size:12px;font-weight:700;color:#4d5550;transition:color .2s}
-    nav a:hover{color:var(--green)}
-    .head-action{display:flex;align-items:center;gap:14px}
-    .head-action .caption{font-size:10px;color:var(--muted);line-height:1.5;text-align:right}
-    .head-action .caption b{display:block;color:var(--ink);font-size:14px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 21px;border:1px solid var(--green);border-radius:3px;background:var(--green);color:#fff;font-size:12px;font-weight:700;letter-spacing:.03em;transition:background .2s,transform .2s}
-    .btn:hover{background:var(--green-dark);transform:translateY(-1px)}
-    .btn-outline{background:transparent;color:var(--green)}
-    .btn-outline:hover{background:var(--green);color:#fff}
-    .hero{padding:46px 0 54px;background:linear-gradient(110deg,#f5f4f0 0%,#f5f4f0 54%,#e9ece7 54%,#e9ece7 100%)}
-    .hero-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
-    .kicker{display:flex;align-items:center;gap:10px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-    .kicker:before{content:"";width:28px;height:1px;background:var(--sand)}
-    h1,h2,h3,p{margin-top:0}
-    h1{max-width:520px;margin:20px 0 18px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(40px,5vw,61px);font-weight:400;line-height:1.08;letter-spacing:-.035em}
-    h1 em{font-style:normal;color:var(--green)}
-    .hero-copy>p{max-width:480px;color:#6c746f;font-size:15px;line-height:1.8}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .benefits{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;padding-top:22px;border-top:1px solid #deded6}
-    .benefits span{display:flex;align-items:center;gap:8px;color:#65706a;font-size:10px}
-    .benefits i{width:6px;height:6px;background:var(--green);border-radius:50%}
-    .hero-photo{height:440px;position:relative;overflow:hidden;background:#d8d9d4;box-shadow:var(--shadow)}
-    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
-    .photo-note{position:absolute;left:20px;bottom:20px;padding:13px 16px;background:rgba(255,255,255,.93);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-    .photo-note b{display:block;margin-top:4px;font-family:Georgia,serif;font-size:18px;letter-spacing:0;text-transform:none}
-    .section{padding:76px 0}
-    .section-white{background:#fff}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
-    .section-head h2{margin:12px 0 0;font-family:Georgia,serif;font-size:38px;font-weight:400;letter-spacing:-.025em}
-    .section-head p{max-width:390px;margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-    .catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .product{background:#f8f8f5;border:1px solid #e9e8e2;transition:transform .2s,box-shadow .2s}
-    .product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-    .product-image{height:245px;background:#e9eae6;overflow:hidden;display:flex;align-items:center;justify-content:center}
-    .product-image img{width:100%;height:100%;object-fit:cover}
-    .product-info{padding:20px 21px 22px}
-    .product-info small{color:var(--green);font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-    .product-info h3{margin:9px 0 8px;font-family:Georgia,serif;font-size:22px;font-weight:400}
-    .product-info p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.65}
-    .text-link{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:11px;font-weight:700}
-    .text-link span{font-size:16px;transition:transform .2s}
-    .text-link:hover span{transform:translateX(4px)}
-    .catalog-foot{text-align:center;margin-top:30px}
-    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#dfe3dd;border:1px solid #dfe3dd}
-    .service{min-height:170px;padding:24px 21px;background:#f7f8f5}
-    .service .num{color:#a58f68;font-family:Georgia,serif;font-size:22px}
-    .service h3{margin:17px 0 8px;font-size:14px}
-    .service p{margin:0;color:var(--muted);font-size:11px;line-height:1.65}
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
-    .about-visual{min-height:355px;position:relative;background:#e5e8e2;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .about-visual img{width:100%;height:355px;object-fit:cover}
-    .about-copy h2{margin:14px 0 18px;font-family:Georgia,serif;font-size:39px;font-weight:400;line-height:1.15}
-    .about-copy p{color:var(--muted);font-size:13px;line-height:1.8}
-    .points{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:22px}
-    .point{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:#505a54;line-height:1.5}
-    .point i{width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:#e2eee8;color:var(--green);font-style:normal;text-align:center;line-height:18px}
-    .builder{background:#202825;color:#fff;padding:54px 0}
-    .builder-inner{display:flex;align-items:center;justify-content:space-between;gap:32px}
-    .builder .kicker{color:#b8c9be}
-    .builder h2{margin:13px 0 9px;font-family:Georgia,serif;font-size:34px;font-weight:400}
-    .builder p{max-width:600px;margin:0;color:#b5beb8;font-size:13px;line-height:1.7}
-    .builder .btn{white-space:nowrap;background:#168274;border-color:#168274}
-    footer{background:#171d1a;color:#d5dbd6;padding:34px 0}
-    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
-    .footer-brand{font-size:13px;letter-spacing:.12em;font-weight:700}
-    .footer-brand small{display:block;margin-top:6px;color:#87928b;font-size:9px;font-weight:400;letter-spacing:.08em}
-    footer p{max-width:440px;margin:0;color:#89948d;font-size:10px;line-height:1.7;text-align:right}
-    @media(max-width:980px){nav{gap:14px}.head-action .caption{display:none}.hero-grid{gap:28px}.hero-photo{height:380px}.services{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:720px){.wrap{width:calc(100% - 32px)}.topline-inner{justify-content:center}.topline-inner span:last-child{display:none}.head{min-height:70px;flex-wrap:wrap;padding:10px 0}.brand img{width:40px;height:40px}nav{order:3;width:100%;overflow:auto;padding:8px 0 5px;gap:20px}nav a{white-space:nowrap}.head-action .btn{min-height:40px;padding:0 12px;font-size:10px}.hero{padding:36px 0 42px;background:#f5f4f0}.hero-grid{grid-template-columns:1fr;gap:28px}h1{font-size:44px}.hero-photo{height:330px}.section{padding:55px 0}.section-head{display:block}.section-head h2{font-size:32px}.section-head p{margin-top:12px}.catalog{grid-template-columns:1fr 1fr;gap:12px}.product-image{height:180px}.product-info{padding:15px}.product-info h3{font-size:18px}.services{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:28px}.about-visual,.about-visual img{min-height:280px;height:280px}.about-copy h2{font-size:33px}.builder-inner{align-items:flex-start;flex-direction:column}.builder h2{font-size:30px}.footer-inner{align-items:flex-start;flex-direction:column}footer p{text-align:left}}
-    @media(max-width:440px){.catalog{grid-template-columns:1fr}.product-image{height:230px}.hero-actions .btn{width:100%}.benefits{gap:12px}.points{grid-template-columns:1fr}.services{grid-template-columns:1fr 1fr}.service{padding:18px 14px}.service h3{font-size:12px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17211e">
+<meta name="description" content="Памятники и мемориальные комплексы в Нижнем Тагиле. Подбор модели, индивидуальный проект и консультация.">
+<title>GIGA-NT — Памятники в Нижнем Тагиле</title>
+<link rel="icon" href="/static/images/logo.svg" type="image/svg+xml">
+<style>
+:root{--forest:#17211e;--forest2:#202d28;--green:#315d50;--gold:#c8a875;--paper:#f4f2ed;--white:#fff;--ink:#202724;--muted:#747d77;--line:#e6e3dc;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.container{width:min(1200px,calc(100% - 48px));margin:auto}
+.topbar{background:#101815;color:#c8cec9;font-size:11px}.topbar .container{height:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}.topbar span:last-child{color:#9ca9a1}
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 4px 18px #1018150c}.header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:28px}.logo{display:flex;align-items:center;gap:12px;min-width:190px}.logo img{width:48px;height:48px;object-fit:contain}.logo strong{display:block;font-size:17px;letter-spacing:.15em}.logo small{display:block;margin-top:4px;color:#858e88;font-size:9px;letter-spacing:.11em}.nav{display:flex;align-items:center;gap:25px}.nav a{font-size:11px;font-weight:700;letter-spacing:.04em;color:#424b46}.nav a:hover{color:var(--green)}.header-contact{display:flex;align-items:center;gap:14px}.phone{font-size:16px;font-weight:700;white-space:nowrap}.phone small{display:block;margin-top:4px;color:var(--muted);font-size:9px;font-weight:400;text-align:right}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;background:var(--gold);color:#17211e;border:1px solid var(--gold);font-size:11px;font-weight:800;letter-spacing:.06em;transition:.2s}.btn:hover{background:#d7bb8c;border-color:#d7bb8c;transform:translateY(-2px)}.btn-dark{background:var(--forest);border-color:var(--forest);color:#fff}.btn-dark:hover{background:var(--green);border-color:var(--green)}
+.hero{position:relative;overflow:hidden;background:var(--forest);color:#fff}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 42%,#47625555 0,transparent 42%),linear-gradient(110deg,#17211e 0%,#17211e 48%,#24342d 100%)}.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:590px;gap:30px}.hero-copy{padding:68px 0 75px}.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}h1,h2,h3,p{margin-top:0}h1{max-width:620px;margin:24px 0 22px;font-family:var(--serif);font-size:clamp(43px,5vw,66px);font-weight:400;line-height:1.06;letter-spacing:-.035em}h1 span{color:var(--gold)}.hero-copy>p{max-width:500px;color:#c0c9c2;font-size:15px;line-height:1.8}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.hero .btn-outline{background:transparent;border-color:#89968e;color:#fff}.hero .btn-outline:hover{background:#fff;color:var(--forest)}.hero-points{display:flex;flex-wrap:wrap;gap:22px;margin-top:40px;padding-top:24px;border-top:1px solid #ffffff26}.hero-points span{display:flex;align-items:center;gap:9px;color:#c4ccc6;font-size:10px}.hero-points i{width:7px;height:7px;background:var(--gold);border-radius:50%}
+.hero-art{height:500px;position:relative;display:flex;align-items:center;justify-content:center}.hero-art:before{content:"";position:absolute;width:430px;height:430px;border:1px solid #ffffff20;border-radius:50%}.hero-art:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #ffffff18;border-radius:50%}.hero-art img{position:relative;z-index:1;width:min(100%,530px);max-height:470px;object-fit:contain;filter:drop-shadow(0 25px 30px #0008)}.art-label{position:absolute;z-index:2;right:0;bottom:32px;padding:15px 19px;background:#fff;color:var(--ink);box-shadow:0 15px 35px #0003}.art-label small{display:block;color:var(--green);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.art-label b{display:block;margin-top:5px;font-family:var(--serif);font-size:19px;font-weight:400}
+.trust{background:#f0eee8;border-bottom:1px solid #e4e0d6}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0}.trust-item{display:flex;align-items:center;justify-content:center;gap:13px;padding:5px 20px;border-right:1px solid #d9d5ca}.trust-item:last-child{border:0}.trust-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid #c8b58f;border-radius:50%;color:#8e744b;font-family:var(--serif);font-size:17px}.trust-item b{display:block;font-size:12px}.trust-item small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.section{padding:84px 0}.section-soft{background:var(--paper)}.section-dark{background:var(--forest);color:#fff}.section-title{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:35px}.section-title .eyebrow{color:#9b8258}.section-title h2{margin:13px 0 0;font-family:var(--serif);font-size:clamp(32px,4vw,44px);font-weight:400;line-height:1.13}.section-title>p{max-width:420px;margin:0;color:var(--muted);font-size:13px;line-height:1.75}.section-dark .section-title>p{color:#b6c0b9}
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.catalog-card{background:#fff;border:1px solid var(--line);transition:transform .25s,box-shadow .25s}.catalog-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #1c29201a}.catalog-visual{height:245px;background:linear-gradient(145deg,#eeede8,#dcded8);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.catalog-visual img{width:100%;height:100%;object-fit:contain;padding:13px;mix-blend-mode:multiply;transition:transform .35s}.catalog-card:hover .catalog-visual img{transform:scale(1.045)}.catalog-visual .tag{position:absolute;left:13px;top:13px;padding:7px 9px;background:#fff;color:var(--green);font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.catalog-info{padding:19px 19px 21px}.catalog-info h3{margin:0 0 8px;font-family:var(--serif);font-size:22px;font-weight:400}.catalog-info p{min-height:55px;margin:0 0 16px;color:var(--muted);font-size:11px;line-height:1.65}.arrow-link{display:inline-flex;align-items:center;gap:10px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.06em}.arrow-link span{font-size:17px;transition:transform .2s}.arrow-link:hover span{transform:translateX(5px)}.catalog-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding:22px 25px;background:#e9e7df}.catalog-bottom p{margin:0;color:#555e58;font-size:12px;line-height:1.6}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#3c4942;border:1px solid #3c4942}.service{min-height:210px;padding:26px 23px;background:var(--forest2)}.service-num{color:var(--gold);font-family:var(--serif);font-size:25px}.service h3{margin:24px 0 9px;font-family:var(--serif);font-size:21px;font-weight:400}.service p{margin:0;color:#b4bdb6;font-size:11px;line-height:1.7}
+.materials{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}.material-photo{height:410px;position:relative;background:linear-gradient(140deg,#d8d8d1,#9c9e96);overflow:hidden}.material-photo img{width:100%;height:100%;object-fit:contain;padding:20px;mix-blend-mode:multiply}.material-photo:after{content:"";position:absolute;inset:14px;border:1px solid #ffffff90;pointer-events:none}.material-copy h2{margin:15px 0 18px;font-family:var(--serif);font-size:42px;font-weight:400;line-height:1.12}.material-copy>p{color:var(--muted);font-size:13px;line-height:1.8}.material-list{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:25px 0 30px}.material-list span{display:flex;align-items:center;gap:9px;font-size:11px;color:#49544d}.material-list i{width:17px;height:17px;display:grid;place-items:center;background:#e7eee8;color:var(--green);font-style:normal;font-size:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}.step{padding:27px 25px;border-top:1px solid #b8a078}.step strong{color:var(--gold);font-family:var(--serif);font-size:30px;font-weight:400}.step h3{margin:14px 0 8px;font-family:var(--serif);font-size:22px;font-weight:400}.step p{margin:0;color:#b6c0b9;font-size:11px;line-height:1.7}
+.builder-banner{background:#eae7df;padding:34px 0}.builder-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}.builder-inner h2{margin:0 0 8px;font-family:var(--serif);font-size:30px;font-weight:400}.builder-inner p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.contacts{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:stretch}.contact-copy h2{margin:14px 0 18px;font-family:var(--serif);font-size:43px;font-weight:400}.contact-copy>p{max-width:410px;color:var(--muted);font-size:13px;line-height:1.75}.contact-lines{display:grid;gap:20px;margin-top:30px}.contact-line{display:flex;gap:14px;align-items:flex-start}.contact-icon{width:38px;height:38px;display:grid;place-items:center;background:#e9eee9;color:var(--green);font-size:17px;flex:0 0 38px}.contact-line small{display:block;margin-bottom:5px;color:var(--muted);font-size:9px;letter-spacing:.12em;text-transform:uppercase}.contact-line b{font-size:15px;line-height:1.5}.contact-line a:hover{color:var(--green)}.map-panel{min-height:390px;position:relative;overflow:hidden;background:#e5e5dd;display:flex;align-items:center;justify-content:center}.map-panel:before,.map-panel:after{content:"";position:absolute;background:#d1d5ca;transform:rotate(-22deg)}.map-panel:before{width:150%;height:65px;top:28%;left:-20%}.map-panel:after{width:150%;height:42px;top:65%;left:-20%;transform:rotate(18deg)}.map-card{position:relative;z-index:1;width:min(360px,calc(100% - 36px));padding:27px;background:#fff;box-shadow:0 18px 45px #17211e22;text-align:center}.map-pin{width:42px;height:42px;margin:0 auto 14px;display:grid;place-items:center;background:var(--forest);color:var(--gold);border-radius:50%;font-size:18px}.map-card small{color:var(--green);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.map-card h3{margin:10px 0 8px;font-family:var(--serif);font-size:24px;font-weight:400}.map-card p{margin:0 0 18px;color:var(--muted);font-size:12px;line-height:1.6}
+footer{background:#101815;color:#fff;padding:30px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.footer-brand{font-size:15px;font-weight:800;letter-spacing:.15em}.footer-brand small{display:block;margin-top:5px;color:#89958d;font-size:9px;font-weight:400;letter-spacing:.08em}.footer-right{text-align:right;color:#9da8a1;font-size:10px;line-height:1.7}.footer-right a{color:#e0c18e}
+.mobile-call{display:none}
+@media(max-width:1050px){.nav{gap:13px}.nav a{font-size:10px}.header-contact .btn{display:none}.catalog-grid{grid-template-columns:repeat(2,1fr)}.hero-grid{min-height:530px}.hero-art{height:430px}.services-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:740px){.container{width:calc(100% - 34px)}.topbar .container{justify-content:center}.topbar span:last-child{display:none}.header{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 0}.logo img{width:40px;height:40px}.logo strong{font-size:15px}.header-contact{margin-left:auto}.phone{font-size:14px}.phone small{display:none}.nav{order:3;width:100%;overflow-x:auto;padding:7px 0 5px;gap:22px}.nav a{white-space:nowrap}.hero-grid{grid-template-columns:1fr;gap:0;min-height:0}.hero-copy{padding:54px 0 20px}.hero-copy>p{font-size:13px}.hero-art{height:320px;margin-top:-4px}.hero-art:before{width:290px;height:290px}.hero-art:after{width:230px;height:230px}.hero-art img{max-height:320px}.art-label{right:0;bottom:10px}.hero-points{margin-top:25px;gap:12px}.trust-grid{grid-template-columns:1fr;padding:9px 0}.trust-item{justify-content:flex-start;border-right:0;border-bottom:1px solid #d9d5ca;padding:12px 4px}.trust-item:last-child{border:0}.section{padding:58px 0}.section-title{display:block;margin-bottom:25px}.section-title>p{margin-top:13px}.catalog-grid{gap:12px}.catalog-visual{height:190px}.catalog-info{padding:15px}.catalog-info h3{font-size:19px}.catalog-info p{font-size:10px}.catalog-bottom{align-items:flex-start;flex-direction:column}.services-grid{grid-template-columns:1fr 1fr}.service{padding:20px 16px;min-height:190px}.service h3{font-size:18px}.materials{grid-template-columns:1fr;gap:28px}.material-photo{height:300px}.material-copy h2{font-size:35px}.steps{grid-template-columns:1fr;gap:10px}.step{padding:18px 5px}.builder-inner{align-items:flex-start;flex-direction:column}.builder-inner h2{font-size:26px}.contacts{grid-template-columns:1fr;gap:28px}.contact-copy h2{font-size:36px}.map-panel{min-height:290px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-right{text-align:left}}
+@media(max-width:420px){.catalog-grid{grid-template-columns:1fr}.catalog-visual{height:245px}.hero-actions .btn{width:100%}.services-grid{grid-template-columns:1fr 1fr}.service{min-height:205px}.service p{font-size:10px}.material-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="topline"><div class="wrap topline-inner"><span>Изготовление памятников и мемориальных комплексов</span><span>Индивидуальный подход · Работа с натуральным камнем</span></div></div>
-  <header>
-    <div class="wrap head">
-      <a class="brand" href="/" aria-label="GIGA-NT — главная">
-        <img src="/static/images/logo.svg" alt="GIGA-NT">
-        <span><strong>GIGA-NT</strong><small>ПАМЯТНИКИ И МЕМОРИАЛЫ</small></span>
-      </a>
-      <nav aria-label="Основная навигация">
-        <a href="#catalog">ПАМЯТНИКИ</a>
-        <a href="#services">УСЛУГИ</a>
-        <a href="#about">О МАСТЕРСКОЙ</a>
-        <a href="#contacts">КОНТАКТЫ</a>
-      </nav>
-      <div class="head-action">
-        <div class="caption">Хотите обсудить проект?<b>Оставьте заявку</b></div>
-        <a class="btn" href="/constructor.html">РАССЧИТАТЬ ПРОЕКТ</a>
-      </div>
-    </div>
-  </header>
+<div class="topbar"><div class="container"><span>GIGA-NT · Памятники и мемориальные изделия</span><span>Нижний Тагил · Свердловская область</span></div></div>
+<header><div class="container header">
+<a class="logo" href="/" aria-label="GIGA-NT — главная"><img src="/static/images/logo.svg" alt="GIGA-NT"><span><strong>GIGA-NT</strong><small>ПАМЯТНИКИ · МЕМОРИАЛЫ</small></span></a>
+<nav class="nav" aria-label="Навигация"><a href="#catalog">КАТАЛОГ</a><a href="#services">УСЛУГИ</a><a href="#materials">МАТЕРИАЛЫ</a><a href="#how">КАК ЗАКАЗАТЬ</a><a href="#contacts">КОНТАКТЫ</a></nav>
+<div class="header-contact"><a class="phone" href="tel:+79827467272">+7 982 746-72-72<small>Позвонить нам</small></a><a class="btn" href="#contacts">КОНСУЛЬТАЦИЯ</a></div>
+</div></header>
+<main>
+<section class="hero"><div class="container hero-grid">
+<div class="hero-copy"><div class="eyebrow">Память, которую хранят поколения</div>
+<h1>Памятники и мемориалы <span>из натурального камня</span></h1>
+<p>Поможем выбрать памятник, продумать оформление и собрать мемориальный комплекс. Подберём решение под ваши пожелания и бюджет — от лаконичной стелы до индивидуального проекта.</p>
+<div class="hero-actions"><a class="btn" href="#catalog">ВЫБРАТЬ ПАМЯТНИК <span>→</span></a><a class="btn btn-outline" href="tel:+79827467272">ПОЗВОНИТЬ: +7 982 746-72-72</a></div>
+<div class="hero-points"><span><i></i> Подбор модели</span><span><i></i> Индивидуальное оформление</span><span><i></i> 3D-визуализация</span></div>
+</div>
+<div class="hero-art"><img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Пример памятника из каталога GIGA-NT"><div class="art-label"><small>Каталог GIGA-NT</small><b>Подберите свой вариант</b></div></div>
+</div></section>
+<div class="trust"><div class="container trust-grid">
+<div class="trust-item"><span class="trust-icon">01</span><span><b>Выбор памятника</b><small>Формы и варианты исполнения</small></span></div>
+<div class="trust-item"><span class="trust-icon">02</span><span><b>Проект под ваши пожелания</b><small>Детали можно обсудить заранее</small></span></div>
+<div class="trust-item"><span class="trust-icon">03</span><span><b>Понятная консультация</b><small>Ответим на вопросы по телефону</small></span></div>
+</div></div>
 
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="kicker">Память, воплощённая в камне</div>
-          <h1>Памятники из гранита <em>на долгие годы</em></h1>
-          <p>Изготавливаем памятники и мемориальные комплексы с вниманием к каждой детали. Помогаем подобрать форму, камень и оформление, чтобы создать достойное и индивидуальное решение.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#catalog">СМОТРЕТЬ ПАМЯТНИКИ <span>→</span></a>
-            <a class="btn btn-outline" href="/constructor.html">СОЗДАТЬ 3D-МАКЕТ</a>
-          </div>
-          <div class="benefits"><span><i></i> Индивидуальные проекты</span><span><i></i> Гравировка и оформление</span><span><i></i> Комплексные решения</span></div>
-        </div>
-        <div class="hero-photo">
-          <img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Пример модели памятника из каталога">
-          <div class="photo-note">Мемориальные изделия<b>Продуманные детали. Сдержанная эстетика.</b></div>
-        </div>
-      </div>
-    </section>
+<section class="section" id="catalog"><div class="container">
+<div class="section-title"><div><div class="eyebrow">Выберите направление</div><h2>Каталог памятников</h2></div><p>Начните с типа памятника. Посмотрите доступные варианты и используйте 3D-конструктор, чтобы наглядно собрать свой проект.</p></div>
+<div class="catalog-grid">
+<article class="catalog-card"><div class="catalog-visual"><span class="tag">Популярный формат</span><img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Вертикальный памятник"></div><div class="catalog-info"><h3>Вертикальные памятники</h3><p>Классические одиночные стелы. Разные силуэты, пропорции и варианты оформления.</p><a class="arrow-link" href="/constructor.html">ПОДОБРАТЬ МОДЕЛЬ <span>→</span></a></div></article>
+<article class="catalog-card"><div class="catalog-visual"><span class="tag">Для двоих</span><img src="/storage/models/previews/catalog_preview_f4ef71ef80e248a6b942cb2c62564a49.png" alt="Горизонтальный памятник"></div><div class="catalog-info"><h3>Горизонтальные памятники</h3><p>Семейные и двойные композиции с единым оформлением.</p><a class="arrow-link" href="/constructor.html">ПОДОБРАТЬ МОДЕЛЬ <span>→</span></a></div></article>
+<article class="catalog-card"><div class="catalog-visual"><img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Фигурный памятник"></div><div class="catalog-info"><h3>Фигурные памятники</h3><p>Нестандартные очертания и выразительные декоративные элементы.</p><a class="arrow-link" href="/constructor.html">ПОСМОТРЕТЬ ВАРИАНТЫ <span>→</span></a></div></article>
+<article class="catalog-card"><div class="catalog-visual"><span class="tag">Комплексное решение</span><img src="/storage/models/previews/catalog_preview_f4ef71ef80e248a6b942cb2c62564a49.png" alt="Мемориальный комплекс"></div><div class="catalog-info"><h3>Мемориальные комплексы</h3><p>Памятник и дополнительные элементы в единой композиции.</p><a class="arrow-link" href="/constructor.html">СОБРАТЬ КОМПОЗИЦИЮ <span>→</span></a></div></article>
+</div>
+<div class="catalog-bottom"><p><b>Не знаете, с чего начать?</b><br>Позвоните — поможем разобраться с вариантами и подскажем, какие детали нужно учесть.</p><a class="btn btn-dark" href="tel:+79827467272">ПОЛУЧИТЬ КОНСУЛЬТАЦИЮ</a></div>
+</div></section>
 
-    <section class="section section-white" id="catalog">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">Каталог изделий</div><h2>Памятники и мемориальные комплексы</h2></div>
-          <p>Подберите подходящий вариант или возьмите понравившуюся идею за основу индивидуального проекта.</p>
-        </div>
-        <div class="catalog">
-          <article class="product">
-            <div class="product-image"><img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Модель памятника из каталога"></div>
-            <div class="product-info"><small>Классические формы</small><h3>Одинарные памятники</h3><p>Сдержанные вертикальные решения с возможностью индивидуального оформления.</p><a class="text-link" href="/constructor.html">ПОДОБРАТЬ ВАРИАНТ <span>→</span></a></div>
-          </article>
-          <article class="product">
-            <div class="product-image"><img src="/storage/models/previews/catalog_preview_f4ef71ef80e248a6b942cb2c62564a49.png" alt="Модель мемориального изделия из каталога"></div>
-            <div class="product-info"><small>Семейные решения</small><h3>Двойные памятники</h3><p>Горизонтальные композиции и решения для семейных захоронений.</p><a class="text-link" href="/constructor.html">ПОДОБРАТЬ ВАРИАНТ <span>→</span></a></div>
-          </article>
-          <article class="product">
-            <div class="product-image"><img src="/storage/models/previews/catalog_preview_ae96e3a8a495463db227a60e3deed28b.png" alt="Модель мемориального комплекса"></div>
-            <div class="product-info"><small>Индивидуальное изготовление</small><h3>Мемориальные комплексы</h3><p>Цельные композиции с цветниками, плитами, оградами и дополнительными элементами.</p><a class="text-link" href="/constructor.html">СОБРАТЬ КОМПОЗИЦИЮ <span>→</span></a></div>
-          </article>
-        </div>
-        <div class="catalog-foot"><a class="btn btn-outline" href="/constructor.html">ПОСМОТРЕТЬ ВАРИАНТЫ В 3D-КОНСТРУКТОРЕ</a></div>
-      </div>
-    </section>
+<section class="section section-dark" id="services"><div class="container">
+<div class="section-title"><div><div class="eyebrow">Всё в одном проекте</div><h2>Что можно заказать</h2></div><p>Помимо самой стелы, важно продумать надписи, портрет, основание и оформление места. Обсудим состав заказа вместе.</p></div>
+<div class="services-grid">
+<article class="service"><div class="service-num">01</div><h3>Памятники из камня</h3><p>Одинарные, двойные, вертикальные, горизонтальные и фигурные варианты.</p></article>
+<article class="service"><div class="service-num">02</div><h3>Гравировка и портрет</h3><p>Портрет, даты, имя, эпитафия и декоративные элементы оформления.</p></article>
+<article class="service"><div class="service-num">03</div><h3>Основания и цветники</h3><p>Подбор дополнительных элементов для завершённого внешнего вида памятника.</p></article>
+<article class="service"><div class="service-num">04</div><h3>Мемориальные комплексы</h3><p>Единое решение из нескольких элементов с согласованными размерами и формами.</p></article>
+</div>
+</div></section>
 
-    <section class="section" id="services">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">Полный цикл работ</div><h2>Изготовление и оформление</h2></div>
-          <p>Помогаем пройти путь от выбора памятника и материала до готового мемориального пространства.</p>
-        </div>
-        <div class="services">
-          <article class="service"><div class="num">01</div><h3>Изготовление памятников</h3><p>Стандартные формы и изделия по индивидуальным эскизам.</p></article>
-          <article class="service"><div class="num">02</div><h3>Гравировка и портреты</h3><p>Надписи, портреты и декоративные элементы оформления.</p></article>
-          <article class="service"><div class="num">03</div><h3>3D-резка и фигурные формы</h3><p>Объёмные детали и выразительные художественные решения.</p></article>
-          <article class="service"><div class="num">04</div><h3>Благоустройство и установка</h3><p>Комплексное оформление места захоронения и монтаж.</p></article>
-        </div>
-      </div>
-    </section>
+<section class="section section-soft" id="materials"><div class="container materials">
+<div class="material-photo"><img src="/storage/models/previews/catalog_preview_f4ef71ef80e248a6b942cb2c62564a49.png" alt="Пример изделия из каталога"></div>
+<div class="material-copy"><div class="eyebrow">Форма · фактура · детали</div><h2>Подберём решение под вашу задачу</h2><p>Внешний вид памятника складывается из нескольких решений: форма стелы, оттенок и фактура камня, обработка поверхности, портрет и надписи. Мы поможем сориентироваться и собрать всё в цельный проект.</p>
+<div class="material-list"><span><i>✓</i> Форма и размер</span><span><i>✓</i> Цвет и фактура камня</span><span><i>✓</i> Портрет и надписи</span><span><i>✓</i> Дополнительные элементы</span></div>
+<a class="btn btn-dark" href="/constructor.html">ПОПРОБОВАТЬ 3D-КОНСТРУКТОР</a></div>
+</div></section>
 
-    <section class="section section-white" id="about">
-      <div class="wrap about">
-        <div class="about-visual"><img src="/storage/models/previews/catalog_preview_f4ef71ef80e248a6b942cb2c62564a49.png" alt="Пример мемориального изделия"></div>
-        <div class="about-copy">
-          <div class="kicker">Внимание к каждой детали</div>
-          <h2>Не просто изделие, а память на поколения</h2>
-          <p>Каждый проект начинается с разговора. Мы помогаем определиться с формой и размерами, подобрать материал и продумать оформление. Можно выбрать готовое решение или создать собственную композицию.</p>
-          <div class="points">
-            <div class="point"><i>✓</i><span>Подбор формы и материала</span></div>
-            <div class="point"><i>✓</i><span>Индивидуальное оформление</span></div>
-            <div class="point"><i>✓</i><span>Визуализация проекта в 3D</span></div>
-            <div class="point"><i>✓</i><span>Расчёт комплектации и стоимости</span></div>
-          </div>
-          <div style="margin-top:26px"><a class="btn" href="/constructor.html">ОБСУДИТЬ СВОЙ ПРОЕКТ</a></div>
-        </div>
-      </div>
-    </section>
+<section class="section section-dark" id="how"><div class="container">
+<div class="section-title"><div><div class="eyebrow">Простой порядок действий</div><h2>Как выбрать памятник</h2></div><p>Не обязательно заранее знать все размеры и материалы. Начните с консультации — остальные детали можно определить по ходу.</p></div>
+<div class="steps">
+<article class="step"><strong>01</strong><h3>Расскажите, что нужно</h3><p>Позвоните или приезжайте в офис. Обсудим тип памятника, пожелания и ориентир по бюджету.</p></article>
+<article class="step"><strong>02</strong><h3>Выберите вариант</h3><p>Посмотрите модели, определитесь с формой и оформлением. При необходимости соберите предварительный макет в 3D.</p></article>
+<article class="step"><strong>03</strong><h3>Согласуйте детали</h3><p>Уточним состав заказа, размеры и стоимость до начала работ.</p></article>
+</div>
+</div></section>
 
-    <section class="builder">
-      <div class="wrap builder-inner">
-        <div><div class="kicker">Дополнительная возможность</div><h2>Хотите заранее увидеть будущий памятник?</h2><p>Воспользуйтесь 3D-конструктором: соберите композицию, настройте элементы и получите предварительное представление о проекте.</p></div>
-        <a class="btn" href="/constructor.html">ОТКРЫТЬ 3D-КОНСТРУКТОР <span>→</span></a>
-      </div>
-    </section>
-  </main>
+<section class="builder-banner"><div class="container builder-inner"><div><h2>Хотите увидеть памятник до заказа?</h2><p>Откройте 3D-конструктор и соберите предварительный вариант самостоятельно.</p></div><a class="btn btn-dark" href="/constructor.html">ОТКРЫТЬ КОНСТРУКТОР →</a></div></section>
 
-  <footer id="contacts">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">GIGA-NT<small>ПАМЯТНИКИ И МЕМОРИАЛЬНЫЕ КОМПЛЕКСЫ</small></div>
-      <p>Для обсуждения изготовления памятника, индивидуального проекта или расчёта комплектации перейдите в конструктор и отправьте заявку.</p>
-    </div>
-  </footer>
+<section class="section" id="contacts"><div class="container contacts">
+<div class="contact-copy"><div class="eyebrow">Мы на связи</div><h2>Приезжайте или позвоните</h2><p>Ответим на вопросы, поможем с выбором памятника и обсудим ваш проект лично в офисе.</p>
+<div class="contact-lines">
+<div class="contact-line"><span class="contact-icon">☎</span><span><small>Телефон</small><b><a href="tel:+79827467272">+7 982 746-72-72</a></b></span></div>
+<div class="contact-line"><span class="contact-icon">⌖</span><span><small>Адрес офиса</small><b>Свердловская область,<br>г. Нижний Тагил, ул. Красноармейская, 198А, офис №1</b></span></div>
+</div>
+<div style="margin-top:28px"><a class="btn" href="tel:+79827467272">ПОЗВОНИТЬ СЕЙЧАС</a></div>
+</div>
+<div class="map-panel"><div class="map-card"><div class="map-pin">⌖</div><small>Наш офис</small><h3>GIGA-NT</h3><p>Нижний Тагил, Красноармейская, 198А<br>Офис №1</p><a class="arrow-link" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Свердловская%20область%2C%20Нижний%20Тагил%2C%20улица%20Красноармейская%2C%20198А">ПОСТРОИТЬ МАРШРУТ <span>→</span></a></div></div>
+</div></section>
+</main>
+<footer><div class="container footer-inner"><div class="footer-brand">GIGA-NT<small>ПАМЯТНИКИ И МЕМОРИАЛЬНЫЕ ИЗДЕЛИЯ · НИЖНИЙ ТАГИЛ</small></div><div class="footer-right"><a href="tel:+79827467272">+7 982 746-72-72</a><br>Красноармейская, 198А, офис №1</div></div></footer>
+<a class="mobile-call" href="tel:+79827467272" aria-label="Позвонить">Позвонить</a>
+<style>.mobile-call{position:fixed;z-index:40;bottom:14px;left:14px;right:14px;min-height:48px;display:none;align-items:center;justify-content:center;background:var(--gold);color:#17211e;font-size:12px;font-weight:800;box-shadow:0 6px 22px #0003}@media(max-width:740px){.mobile-call{display:flex}body{padding-bottom:70px}}</style>
 </body>
 </html>
