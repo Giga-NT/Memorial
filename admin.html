@@ -1666,11 +1666,11 @@
         const wrap=document.getElementById('stele-catalog-list');wrap.innerHTML='';
         if(!adminSteleRows.length){wrap.textContent='Каталог пуст — добавь первую GLB-модель.';return;}
         const table=document.createElement('table');table.className='material-price-table';
-        table.innerHTML='<thead><tr><th>Модель</th><th>Категория</th><th>Станок</th><th>Мастер</th><th>Прочее</th><th>Полировка</th><th>Статус</th><th>Действия</th></tr></thead><tbody></tbody>';
+        table.innerHTML='<thead><tr><th>Модель</th><th>Размеры (Ш × В × Т), м</th><th>Категория</th><th>Станок</th><th>Мастер</th><th>Прочее</th><th>Полировка</th><th>Статус</th><th>Действия</th></tr></thead><tbody></tbody>';
         const body=table.querySelector('tbody');
         adminSteleRows.forEach(row=>{
             const tr=document.createElement('tr');
-            [row.name,steleCategoryNames[row.category]||'Без категории',(Number(row.machine_hours)||0)+' ч',(Number(row.master_hours)||0)+' ч',
+            [row.name,[row.width,row.height,row.depth].map(v=>(Number(v)||0).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:3})).join(' × '),steleCategoryNames[row.category]||'Без категории',(Number(row.machine_hours)||0)+' ч',(Number(row.master_hours)||0)+' ч',
              (Number(row.other_cost)||0).toLocaleString('ru-RU')+' ₽',
              row.polish_mode==='hours'?(Number(row.polish_hours)||0)+' ч':row.polish_mode==='fixed'?(Number(row.polish_cost)||0).toLocaleString('ru-RU')+' ₽':'—',
              Number(row.active)?'Активна':'Скрыта'].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.appendChild(td);});
@@ -1742,7 +1742,15 @@
             const r=await fetch(editId?'/api/admin/steles/'+editId:'/api/admin/steles',{method:editId?'PUT':'POST',credentials:'include',
                 headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
             const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'Не удалось сохранить модель');
-            await loadSteleCatalog();resetSteleForm();steleNotice(editId?'Модель обновлена':'Модель добавлена');
+            await loadSteleCatalog();
+            if(editId){fillSteleForm(d.stele);steleNotice('Модель обновлена. Размеры: '+d.stele.width+' × '+d.stele.height+' × '+d.stele.depth+' м');}
+            else{
+                document.getElementById('stele-edit-id').value='';
+                document.getElementById('stele-form-title').textContent='Добавить модель';
+                document.getElementById('stele-file').value='';
+                document.getElementById('stele-preview-file').value='';
+                steleNotice('Модель добавлена. Сохранённые размеры: '+d.stele.width+' × '+d.stele.height+' × '+d.stele.depth+' м');
+            }
         }catch(e){steleNotice(e.message,true);}finally{button.disabled=false;}
     });
     document.getElementById('stele-form-reset').addEventListener('click',resetSteleForm);
