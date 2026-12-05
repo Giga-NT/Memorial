@@ -4537,14 +4537,86 @@ document.addEventListener('steleModelSelected', (e) => {
     const modelId = e.detail?.modelId;
     if (!modelId) return;
 
+    const modelConfig = customModels[modelId];
+    const isCarvedModel = String(modelConfig?.category || '').toLowerCase() === 'carved';
     const materialSelect = document.getElementById('materialSelect');
-    const isCarvedModel = String(customModels[modelId]?.category || '').toLowerCase() === 'carved';
     if (materialSelect) {
         materialSelect.disabled = isCarvedModel;
         materialSelect.title = isCarvedModel
             ? 'Для резной стелы сохраняются оригинальные материалы модели'
             : '';
         materialSelect.setAttribute('aria-disabled', String(isCarvedModel));
+    }
+
+    // Размеры выбранной позиции каталога — стартовые размеры модели в конструкторе.
+    // После выбора пользователь по-прежнему может изменить их ползунками.
+    const dimensions = {
+        width: Number(modelConfig?.defaultWidth),
+        height: Number(modelConfig?.defaultHeight),
+        depth: Number(modelConfig?.defaultDepth)
+    };
+    const hasCatalogDimensions = Object.values(dimensions).every(value =>
+        Number.isFinite(value) && value > 0
+    );
+
+    if (hasCatalogDimensions) {
+        const controls = [
+            ['widthRange', dimensions.width],
+            ['widthInput', dimensions.width],
+            ['heightRange', dimensions.height],
+            ['heightInput', dimensions.height]
+        ];
+        controls.forEach(([id, value]) => {
+            const control = document.getElementById(id);
+            if (control) {
+                control.max = String(Math.max(Number(control.max) || 0, value, 5));
+                control.value = String(value);
+            }
+        });
+        const widthVal = document.getElementById('widthVal');
+        const heightVal = document.getElementById('heightVal');
+        if (widthVal) widthVal.textContent = dimensions.width.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' м';
+        if (heightVal) heightVal.textContent = dimensions.height.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' м';
+
+        const depthSelect = document.getElementById('depthRange');
+        if (depthSelect) {
+            const depthValue = String(dimensions.depth);
+            if (![...depthSelect.options].some(option => option.value === depthValue)) {
+                const option = document.createElement('option');
+                option.value = depthValue;
+                option.textContent = Math.round(dimensions.depth * 100) + ' см';
+                depthSelect.appendChild(option);
+            }
+            depthSelect.value = depthValue;
+        }
+
+        const manager = window.multiMonumentManager;
+        const isDuplicator = manager?.currentMode === 'duplicator' && manager.activeIndex >= 0;
+        if (isDuplicator) {
+            const target = manager.monuments?.[manager.activeIndex];
+            const nextData = {
+                ...(manager.pendingChanges || {}),
+                steleModel: modelId,
+                steleType: modelId,
+                width: dimensions.width,
+                height: dimensions.height,
+                depth: dimensions.depth,
+                steleWidth: dimensions.width,
+                steleHeight: dimensions.height,
+                steleDepth: dimensions.depth
+            };
+            manager.pendingChanges = nextData;
+            if (target?.data) {
+                Object.assign(target.data, nextData);
+                manager._duplicatorDataCache[manager.activeIndex] = { ...target.data };
+            }
+        } else if (window.state) {
+            window.state.width = dimensions.width;
+            window.state.height = dimensions.height;
+            window.state.depth = dimensions.depth;
+        }
+
+        console.log('📐 Размеры взяты из каталога:', dimensions);
     }
 
     console.log('📐 Получено событие выбора модели:', modelId);
